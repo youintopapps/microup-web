@@ -93,7 +93,7 @@
         .section-link { color: var(--epic-blue); text-decoration: none; font-weight: 700; font-size: 0.95rem; }
         .section-link:hover { text-decoration: underline; }
 
-        /* --- Projects & Store Grid --- */
+        /* --- Projects Grid --- */
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; margin-bottom: 20px; }
 
         .epic-card { background-color: var(--epic-card); border-radius: 12px; text-decoration: none; color: inherit; transition: 0.3s; overflow: hidden; border: 1px solid transparent; display: flex; flex-direction: column; }
@@ -109,12 +109,8 @@
         .card-badge { font-size: 0.7rem; background: rgba(0, 120, 242, 0.18); color: #66b3ff; padding: 3px 9px; border-radius: 999px; font-weight: 700; }
         .card-title { font-size: 1.3rem; font-weight: 900; margin-bottom: 10px; }
         .card-desc { font-size: 0.9rem; color: var(--epic-text-muted); margin-bottom: 20px; flex-grow: 1; }
-
-        .card-actions { display: flex; gap: 10px; }
-        .card-btn { flex: 1; background-color: var(--epic-blue); color: white; text-align: center; padding: 10px; border-radius: 4px; font-size: 0.9rem; font-weight: 700; text-decoration: none; transition: 0.3s; }
-        .card-btn:hover { background-color: #0066d1; }
-        .card-btn-outline { background-color: transparent; border: 1px solid #4a4a4a; color: var(--epic-white); }
-        .card-btn-outline:hover { border-color: var(--epic-blue); background-color: rgba(0, 120, 242, 0.12); }
+        .card-btn { background-color: var(--epic-blue); color: white; text-align: center; padding: 10px; border-radius: 4px; font-size: 0.9rem; font-weight: 700; transition: 0.3s; }
+        .epic-card:hover .card-btn { background-color: #0066d1; }
 
         /* --- Tools Banner --- */
         .tools-banner {
@@ -176,7 +172,6 @@
         <nav>
             <a href="#projects">إصداراتنا</a>
             <a href="tools.html">أدوات مجانية</a>
-            <a href="#store">منتجات جاهزة</a>
             <a href="#about">عن الشركة</a>
             <a href="#privacy">سياسة الخصوصية</a>
         </nav>
@@ -185,7 +180,7 @@
 
     <section class="hero">
         <h1 dir="ltr">BEYOND THE ENGINE</h1>
-        <p>استوديو MicroUp يطور تطبيقات ذكية وألعاباً تتخطى الحدود، مع أدوات متصفح مجانية وقوالب جاهزة للاستخدام الفوري.</p>
+        <p>استوديو MicroUp يطور تطبيقات ذكية وألعاباً تتخطى الحدود، مع أدوات متصفح مجانية للاستخدام الفوري.</p>
         <div class="hero-actions">
             <a href="#projects" class="btn-primary">استكشف المشاريع</a>
             <a href="tools.html" class="btn-secondary">جرّب الأدوات المجانية</a>
@@ -268,58 +263,6 @@
         </div>
     </section>
 
-    <section id="store" class="store-section">
-        <div class="section-header">
-            <h2 class="section-title">قوالب ومنتجات جاهزة</h2>
-        </div>
-        <div class="grid">
-            <div class="epic-card">
-                <div class="card-content">
-                    <div class="card-top">
-                        <span class="card-tag">ملف واحد (HTML/CSS/JS)</span>
-                        <span class="card-badge">جاهز للرفع</span>
-                    </div>
-                    <h3 class="card-title">قالب منيو إلكتروني تفاعلي</h3>
-                    <p class="card-desc">تصميم متجاوب للمطاعم والكافيهات مع سلة طلب سريعة وزر إرسال مباشر عبر واتساب.</p>
-                    <div class="card-actions">
-                        <a href="mailto:support@microupstudios.com?subject=%D8%B7%D9%84%D8%A8%20%D9%82%D8%A7%D9%84%D8%A8%20%D8%A7%D9%84%D9%85%D9%86%D9%8A%D9%88%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A" class="card-btn">طلب النسخة</a>
-                        <a href="#contact" class="card-btn card-btn-outline">تفاصيل</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="epic-card">
-                <div class="card-content">
-                    <div class="card-top">
-                        <span class="card-tag">واجهة ويب</span>
-                        <span class="card-badge">بدون اشتراك</span>
-                    </div>
-                    <h3 class="card-title">قالب صفحة هبوط لاستوديو أو مشروع</h3>
-                    <p class="card-desc">صفحة تعريفية داكنة مع أقسام مشاريع، أسئلة شائعة، وتوافق كامل مع الشاشات المختلفة.</p>
-                    <div class="card-actions">
-                        <a href="mailto:support@microupstudios.com?subject=%D8%B7%D9%84%D8%A8%20%D9%82%D8%A7%D9%84%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D9%87%D8%A8%D9%88%D8%B7" class="card-btn">طلب النسخة</a>
-                        <a href="#contact" class="card-btn card-btn-outline">تفاصيل</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="epic-card">
-                <div class="card-content">
-                    <div class="card-top">
-                        <span class="card-tag">أتمتة</span>
-                        <span class="card-badge">كود نظيف</span>
-                    </div>
-                    <h3 class="card-title">سكربت بوت تيليجرام للطلبات</h3>
-                    <p class="card-desc">استقبال وتنظيم طلبات العملاء تلقائياً مع قوائم جاهزة وإعداد سريع بدون تعقيد.</p>
-                    <div class="card-actions">
-                        <a href="mailto:support@microupstudios.com?subject=%D8%B7%D9%84%D8%A8%20%D8%B3%D9%83%D8%B1%D8%A8%D8%AA%20%D8%A8%D9%88%D8%AA%20%D8%AA%D9%8A%D9%84%D9%8A%D8%AC%D8%B1%D8%A7%D9%85" class="card-btn">طلب النسخة</a>
-                        <a href="#contact" class="card-btn card-btn-outline">تفاصيل</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <section id="about" class="store-section">
         <h2 class="section-title">عن MicroUp Studios</h2>
         <div class="text-content">
@@ -354,7 +297,6 @@
                 <h4>روابط سريعة</h4>
                 <ul>
                     <li><a href="tools.html">أدوات مجانية</a></li>
-                    <li><a href="#store">منتجات جاهزة</a></li>
                     <li><a href="https://play.google.com/store/apps/dev?id=8729086594223024187" target="_blank">صفحة المطور (Google Play)</a></li>
                     <li><a href="#about">عن الشركة</a></li>
                     <li><a href="#privacy">سياسة الخصوصية</a></li>
