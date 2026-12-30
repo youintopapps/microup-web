@@ -20,8 +20,10 @@ main{max-width:1200px;margin:0 auto;padding:40px 5% 60px}
 h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:900}
 .sub{color:var(--muted);margin-bottom:30px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(45%,200px),1fr));gap:14px}
-.tool{background:var(--card);color:#fff;border:1px solid transparent;border-radius:12px;padding:18px;font-size:1rem;font-weight:700;cursor:pointer;text-align:start;transition:.2s}
-.tool i{display:block;font-style:normal;font-size:1.8rem;margin-bottom:6px}
+.tool{background:var(--card);color:#fff;border:1px solid transparent;border-radius:12px;padding:0;overflow:hidden;cursor:pointer;text-align:start;transition:.2s;display:flex;flex-direction:column}
+.tool svg{display:block;width:100%;height:auto;aspect-ratio:200/110;background:#1d1d24}
+.tool b{display:block;padding:10px 12px 2px;font-size:1rem}
+.tool small{display:block;padding:0 12px 12px;color:var(--muted);font-size:.8rem;line-height:1.5}
 .tool:hover{transform:translateY(-3px);border-color:var(--blue)}
 .tool.on{border-color:var(--blue);background:#173552}
 #work{margin-top:36px;background:var(--bar);border:1px solid var(--border);border-radius:14px;padding:24px;scroll-margin-top:12px}
@@ -93,25 +95,47 @@ function gradient(w,h,v){
 }
 const dims=v=>v.size.split('x').map(Number);
 
+
+const R=(x,y,w,h,f,r=6,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`;
+const C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+const T=(x,y,t,sz,f='#fff')=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="900" fill="${f}" text-anchor="middle" direction="ltr">${t}</text>`;
+const G=(id,a,b)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
+const scene=(x,y,w,h,sky='#4aa8ff',hill='#2f9e6e',sun='#ffd166')=>`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 100 80" preserveAspectRatio="xMidYMid slice">${R(0,0,100,80,sky,0)}${C(72,22,11,sun)}<path d="M0 80L32 35L58 68L74 52L100 80Z" fill="${hill}"/></svg>`;
+const arrow=(x,y)=>`<path d="M${x} ${y}h22m-8 -7l8 7l-8 7" stroke="#0078f2" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+const phone=(x,inner)=>R(x,8,52,94,'#000',10,'stroke="#777" stroke-width="2"')+inner;
+const art=[
+ [G('a1','#0078f2','#3a0ca3')+phone(74,R(78,12,44,86,'url(#a1)',7)+T(100,60,'أحمد',15)),'اكتب اسمك واختر الألوان، وحمّل خلفية خاصة فيك.'],
+ [scene(30,12,140,86)+R(78,8,44,94,'none',8,'stroke="#fff" stroke-width="3" stroke-dasharray="7 5"'),'قص أي صورة لتناسب شاشة موبايلك بالضبط.'],
+ [G('a3','#ff4d6d','#3a0ca3')+G('a4','#00c9a7','#0078f2')+G('a5','#ffd166','#ef476f')+R(22,14,46,82,'url(#a3)',9)+R(77,14,46,82,'url(#a4)',9)+R(132,14,46,82,'url(#a5)',9),'امزج لونين واصنع خلفية متدرجة هادئة.'],
+ [scene(45,8,110,66,'#7b5cff','#ef476f')+['#7b5cff','#ef476f','#ffd166','#2f9e6e','#f4f1de'].map((c,i)=>C(56+i*22,90,9,c)).join(''),'اعرف أكواد الألوان الموجودة بأي صورة وانسخها.'],
+ [scene(16,18,78,64)+T(55,100,'5 MB',13,'#ccc')+arrow(102,52)+scene(134,31,48,38)+T(158,100,'800 KB',13,'#4ade80'),'صغّر حجم الصورة مع التحكم بالجودة.'],
+ [R(28,20,52,70,'#f4f1de')+T(54,61,'PNG',15,'#222')+arrow(89,55)+R(120,20,52,70,'#0078f2')+T(146,61,'JPG',15),'حوّل بين PNG وJPG وWebP وBMP وICO وPDF.'],
+ [scene(16,15,82,80)+scene(102,15,82,80,'#b08968','#7f5539','#e6ccb2'),'فلاتر جاهزة مع تحكم بالسطوع والتباين.'],
+ [`<defs><filter id="bl"><feGaussianBlur stdDeviation="5"/></filter></defs><g filter="url(#bl)">${scene(20,5,160,100)}</g>`+R(62,32,76,46,'rgba(255,255,255,.25)',10)+T(100,61,'Blur',17),'موّه الصورة لتصير الأيقونات فوقها أوضح.'],
+ [G('a9','#3a0ca3','#ff4d6d')+phone(74,R(78,12,44,86,'url(#a9)',7)+T(100,40,'9:41',15)+R(88,90,24,3,'#fff',1)),'شوف كيف بتطلع الخلفية على شاشة القفل قبل ما تحطها.'],
+ [C(100,55,45,'#4aa8ff','stroke="#0078f2" stroke-width="6"')+C(100,45,15,'#ffd9b3')+'<path d="M73 87q4-25 27-25t27 25q-27 22-54 0" fill="#22223b"/>','قص صورتك بشكل دائري وضيف إطار ملون.']
+];
 const tools=[
-{name:'خلفية باسمك',icon:'✍️',image:false,controls:[{id:'text',label:'اكتب اسمك',type:'text',value:'MicroUp'},color('c1','اللون الأول','#0078f2'),color('c2','اللون الثاني','#12002f'),color('tc','لون الاسم','#ffffff'),range('angle','اتجاه التدرج',0,360,90),range('fs','حجم الخط',40,300,170),phones],
+{name:'خلفية باسمك',image:false,controls:[{id:'text',label:'اكتب اسمك',type:'text',value:'MicroUp'},color('c1','اللون الأول','#0078f2'),color('c2','اللون الثاني','#12002f'),color('tc','لون الاسم','#ffffff'),range('angle','اتجاه التدرج',0,360,90),range('fs','حجم الخط',40,300,170),phones],
  draw(v){const[w,h]=dims(v);size(w,h);gradient(w,h,v);g.fillStyle=v.tc;g.textAlign='center';g.textBaseline='middle';g.direction=/[\u0600-\u06FF]/.test(v.text)?'rtl':'ltr';g.font=`900 ${v.fs}px Cairo, sans-serif`;g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=30;g.fillText(v.text,w/2,h/2,w*.9);g.shadowBlur=0}},
-{name:'قص على مقاس الموبايل',icon:'📱',image:true,controls:[phones,...pos],
+{name:'قص على مقاس الموبايل',image:true,controls:[phones,...pos],
  draw(v){const[w,h]=dims(v);size(w,h);cover(w,h,v)}},
-{name:'خلفيات متدرجة',icon:'🎨',image:false,controls:[color('c1','اللون الأول','#ff4d6d'),color('c2','اللون الثاني','#3a0ca3'),range('angle','الاتجاه',0,360,120),phones],
+{name:'خلفيات متدرجة',image:false,controls:[color('c1','اللون الأول','#ff4d6d'),color('c2','اللون الثاني','#3a0ca3'),range('angle','الاتجاه',0,360,120),phones],
  draw(v){const[w,h]=dims(v);size(w,h);gradient(w,h,v)}},
-{name:'استخراج الألوان',icon:'🧪',image:true,noDownload:true,controls:[],
+{name:'استخراج الألوان',image:true,noDownload:true,controls:[],
  draw(){original();
   const t=document.createElement('canvas');t.width=t.height=80;const x=t.getContext('2d');x.drawImage(img,0,0,80,80);
   const d=x.getImageData(0,0,80,80).data, b={};
   for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;const k=(d[i]>>5)+','+(d[i+1]>>5)+','+(d[i+2]>>5);const e=b[k]||(b[k]=[0,0,0,0]);e[0]+=d[i];e[1]+=d[i+1];e[2]+=d[i+2];e[3]++}
   Object.values(b).sort((a,c)=>c[3]-a[3]).slice(0,6).forEach(e=>{const hex='#'+[0,1,2].map(i=>Math.round(e[i]/e[3]).toString(16).padStart(2,'0')).join('');const s=document.createElement('button');s.style.background=hex;s.textContent=hex;s.onclick=()=>navigator.clipboard?.writeText(hex).then(()=>$('info').textContent='تم نسخ '+hex);$('swatches').append(s)});
   $('info').textContent='اضغط على أي لون لنسخ الكود'}},
-{name:'ضغط الصور',icon:'🗜️',image:true,controls:[range('q','الجودة',10,100,70),select('fmt','الصيغة',[['image/jpeg','JPG'],['image/webp','WebP']])],
+{name:'ضغط الصور',image:true,controls:[range('q','الجودة',10,100,70),select('fmt','الصيغة',[['image/jpeg','JPG'],['image/webp','WebP']])],
  draw(v){size(img.width,img.height);if(v.fmt==='image/jpeg'){g.fillStyle='#fff';g.fillRect(0,0,img.width,img.height)}g.drawImage(img,0,0)}},
-{name:'تغيير الصيغة',icon:'🔄',image:true,controls:[select('fmt','الصيغة المطلوبة',[['image/png','PNG'],['image/jpeg','JPG'],['image/webp','WebP']])],
- draw(v){size(img.width,img.height);if(v.fmt==='image/jpeg'){g.fillStyle='#fff';g.fillRect(0,0,img.width,img.height)}g.drawImage(img,0,0)}},
-{name:'فلاتر وتأثيرات',icon:'✨',image:true,controls:[select('f','الفلتر',[['none','بدون'],['gray','أبيض وأسود'],['sepia','قديم'],['invert','عكس الألوان'],['warm','دافئ'],['cool','بارد']]),range('br','السطوع',50,150,100),range('co','التباين',50,150,100)],
+{name:'تغيير الصيغة',image:true,controls:[select('fmt','الصيغة المطلوبة',[['image/png','PNG'],['image/jpeg','JPG'],['image/webp','WebP'],['image/bmp','BMP'],['image/x-icon','ICO (أيقونة)'],['application/pdf','PDF']])],
+ draw(v){
+  if(v.fmt==='image/x-icon'){size(256,256);const k=256/Math.max(img.width,img.height),w=img.width*k,h=img.height*k;g.drawImage(img,(256-w)/2,(256-h)/2,w,h);return}
+  size(img.width,img.height);if(['image/jpeg','image/bmp','application/pdf'].includes(v.fmt)){g.fillStyle='#fff';g.fillRect(0,0,img.width,img.height)}g.drawImage(img,0,0)}},
+{name:'فلاتر وتأثيرات',image:true,controls:[select('f','الفلتر',[['none','بدون'],['gray','أبيض وأسود'],['sepia','قديم'],['invert','عكس الألوان'],['warm','دافئ'],['cool','بارد']]),range('br','السطوع',50,150,100),range('co','التباين',50,150,100)],
  draw(v){original();const im=g.getImageData(0,0,cv.width,cv.height),d=im.data,br=v.br/100,co=v.co/100;
   for(let i=0;i<d.length;i+=4){let r=d[i],gg=d[i+1],b=d[i+2];
    if(v.f==='gray')r=gg=b=.299*r+.587*gg+.114*b;
@@ -121,7 +145,7 @@ const tools=[
    else if(v.f==='cool'){r-=25;b+=25}
    d[i]=(r*br-128)*co+128;d[i+1]=(gg*br-128)*co+128;d[i+2]=(b*br-128)*co+128}
   g.putImageData(im,0,0)}},
-{name:'تمويه الصورة',icon:'🌫️',image:true,controls:[range('b','قوة التمويه',0,100,35)],
+{name:'تمويه الصورة',image:true,controls:[range('b','قوة التمويه',0,100,35)],
  draw(v){original();if(!+v.b)return;
   // تصغير ثم تكبير على مراحل (يعمل على كل المتصفحات)
   const k=1+v.b/3, steps=[cv];let w=cv.width,h=cv.height;const tw=Math.max(1,w/k),th=Math.max(1,h/k);
@@ -130,12 +154,12 @@ const tools=[
   cur=make(cur,tw,th);
   for(let i=steps.length-1;i>0;i--)cur=make(cur,steps[i].width,steps[i].height);
   g.imageSmoothingQuality='high';g.drawImage(cur,0,0,cv.width,cv.height)}},
-{name:'معاينة شاشة القفل',icon:'🔒',image:true,controls:[...pos,color('tc','لون الساعة','#ffffff')],
+{name:'معاينة شاشة القفل',image:true,controls:[...pos,color('tc','لون الساعة','#ffffff')],
  draw(v){size(1080,2400);cover(1080,2400,v);const now=new Date();g.fillStyle=v.tc;g.textAlign='center';g.textBaseline='middle';g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=20;
   g.direction='rtl';g.font='700 54px Cairo, sans-serif';g.fillText(now.toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'}),540,330);
   g.direction='ltr';g.font='700 250px Inter, sans-serif';g.fillText(now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),540,510);
   g.shadowBlur=0;g.fillRect(390,2340,300,12)}},
-{name:'صورة بروفايل دائرية',icon:'👤',image:true,controls:[...pos,color('ring','لون الإطار','#0078f2'),range('rw','سمك الإطار',0,60,20)],
+{name:'صورة بروفايل دائرية',image:true,controls:[...pos,color('ring','لون الإطار','#0078f2'),range('rw','سمك الإطار',0,60,20)],
  draw(v){size(1080,1080);g.save();g.beginPath();g.arc(540,540,540,0,7);g.clip();cover(1080,1080,v);g.restore();if(+v.rw){g.lineWidth=v.rw;g.strokeStyle=v.ring;g.beginPath();g.arc(540,540,540-v.rw/2,0,7);g.stroke()}}}
 ];
 
@@ -183,10 +207,38 @@ function open(t,btn){
   render();$('work').scrollIntoView();
 }
 
+
+function bmp(){
+  const w=cv.width,h=cv.height,row=(w*3+3)&~3,buf=new ArrayBuffer(54+row*h),v=new DataView(buf),o=new Uint8Array(buf),d=g.getImageData(0,0,w,h).data;
+  o.set([66,77]);v.setUint32(2,buf.byteLength,true);v.setUint32(10,54,true);v.setUint32(14,40,true);v.setInt32(18,w,true);v.setInt32(22,h,true);v.setUint16(26,1,true);v.setUint16(28,24,true);v.setUint32(34,row*h,true);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,j=54+(h-1-y)*row+x*3;o[j]=d[i+2];o[j+1]=d[i+1];o[j+2]=d[i]}
+  return new Blob([buf],{type:'image/bmp'});
+}
+async function ico(){
+  const png=await toBlob('image/png'),head=new DataView(new ArrayBuffer(22));
+  head.setUint16(2,1,true);head.setUint16(4,1,true);head.setUint16(10,1,true);head.setUint16(12,32,true);head.setUint32(14,png.size,true);head.setUint32(18,22,true);
+  return new Blob([head.buffer,png],{type:'image/x-icon'});
+}
+async function pdf(){
+  const jpg=await toBlob('image/jpeg',.95),w=cv.width,h=cv.height,pw=w*.75,ph=h*.75,cmd=`q ${pw} 0 0 ${ph} 0 0 cm /I Do Q`;
+  const parts=[],at=[];let len=0;
+  const add=x=>{parts.push(x);len+=typeof x==='string'?x.length:x.size};
+  const obj=(...body)=>{at.push(len);add(`${at.length} 0 obj\n`);body.forEach(add);add('\nendobj\n')};
+  add('%PDF-1.4\n');
+  obj('<</Type/Catalog/Pages 2 0 R>>');
+  obj('<</Type/Pages/Kids[3 0 R]/Count 1>>');
+  obj(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${pw} ${ph}]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>`);
+  obj(`<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.size}>>\nstream\n`,jpg,'\nendstream');
+  obj(`<</Length ${cmd.length}>>\nstream\n${cmd}\nendstream`);
+  const x=len;
+  add(`xref\n0 6\n0000000000 65535 f \n${at.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+  return new Blob(parts,{type:'application/pdf'});
+}
+const special={'image/bmp':bmp,'image/x-icon':ico,'application/pdf':pdf};
 $('dl').onclick=async()=>{
-  const v=values(), blob=await toBlob(v.fmt||'image/png',v.q?v.q/100:.95);
+  const v=values(), blob=special[v.fmt]?await special[v.fmt]():await toBlob(v.fmt||'image/png',v.q?v.q/100:.95);
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download='microup.'+blob.type.split('/')[1].replace('jpeg','jpg');
+  a.download='microup.'+blob.type.split('/')[1].replace('jpeg','jpg').replace('x-icon','ico');
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
   $('cta').hidden=false;
 };
@@ -195,7 +247,9 @@ document.fonts.ready.then(()=>{if(tool)render()});
 document.fonts.addEventListener("loadingdone",()=>{if(tool)render()});
 for(const t of tools){
   const b=document.createElement('button');b.className='tool';
-  const i=document.createElement('i');i.textContent=t.icon;b.append(i,t.name);
+  const [pic,desc]=art[tools.indexOf(t)];
+  b.innerHTML=`<svg viewBox="0 0 200 110" aria-hidden="true">${pic}</svg>`;
+  const h=document.createElement('b');h.textContent=t.name;const d=document.createElement('small');d.textContent=desc;b.append(h,d);
   b.onclick=()=>open(t,b);$('list').append(b);
 }
 </script>
