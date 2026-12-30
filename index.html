@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MicroUp Studios — استوديو مستقل لتطوير ألعاب وتطبيقات أندرويد مع 18 أداة مجانية للصور والخلفيات تعمل محلياً في المتصفح.">
+    <link rel="canonical" href="https://microupstudios.com/">
     <title>الرئيسية | MicroUp Studios</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
@@ -124,18 +126,21 @@
             gap: 24px;
             flex-wrap: wrap;
         }
-        .tools-banner-copy { max-width: 720px; }
+        .tools-banner-copy { max-width: 760px; }
         .tools-banner-copy h3 { font-size: 1.5rem; font-weight: 900; margin-bottom: 8px; }
         .tools-banner-copy p { color: var(--epic-text-muted); font-size: 0.95rem; margin-bottom: 14px; }
         .tools-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-        .tools-pills span {
+        .tools-pills a {
             background-color: #18181c;
             border: 1px solid var(--epic-border);
             color: #e6e6e6;
             font-size: 0.8rem;
             padding: 5px 12px;
             border-radius: 999px;
+            text-decoration: none;
+            transition: 0.2s;
         }
+        .tools-pills a:hover { border-color: var(--epic-blue); color: var(--epic-white); }
 
         /* --- Text Content Sections --- */
         .text-content { max-width: 900px; color: var(--epic-text-muted); font-size: 1.1rem; line-height: 1.8; }
@@ -180,7 +185,7 @@
 
     <section class="hero">
         <h1 dir="ltr">BEYOND THE ENGINE</h1>
-        <p>استوديو MicroUp يطور تطبيقات ذكية وألعاباً تتخطى الحدود، مع أدوات متصفح مجانية للاستخدام الفوري.</p>
+        <p>استوديو MicroUp يطور تطبيقات ذكية وألعاباً تتخطى الحدود، مع 18 أداة متصفح مجانية للاستخدام الفوري.</p>
         <div class="hero-actions">
             <a href="#projects" class="btn-primary">استكشف المشاريع</a>
             <a href="tools.html" class="btn-secondary">جرّب الأدوات المجانية</a>
@@ -246,17 +251,27 @@
         </div>
         <div class="tools-banner">
             <div class="tools-banner-copy">
-                <h3>10 أدوات متصفح بدون تثبيت أو رفع صور لخادم</h3>
-                <p>معالجة فورية ومحلية بالكامل على جهازك؛ صُممت لتكمل تجربة الخلفيات وتسهّل القص والضغط والمعاينة.</p>
+                <h3>18 أداة متصفح بدون تثبيت أو رفع صور لخادم</h3>
+                <p>معالجة فورية ومحلية بالكامل على جهازك مع فلاتر وروابط مباشرة لكل أداة؛ صُممت لتكمل تجربة الخلفيات وتسهّل التعديل والتحويل.</p>
                 <div class="tools-pills">
-                    <span>خلفية باسمك</span>
-                    <span>قص على مقاس الموبايل</span>
-                    <span>خلفيات متدرجة</span>
-                    <span>استخراج الألوان</span>
-                    <span>ضغط الصور</span>
-                    <span>تغيير الصيغة</span>
-                    <span>معاينة شاشة القفل</span>
-                    <span>صورة بروفایل دائرية</span>
+                    <a href="tools.html#name">خلفية باسمك</a>
+                    <a href="tools.html#crop-mobile">قص على مقاس الموبايل</a>
+                    <a href="tools.html#gradient">خلفيات متدرجة</a>
+                    <a href="tools.html#palette">استخراج الألوان</a>
+                    <a href="tools.html#compress">ضغط الصور</a>
+                    <a href="tools.html#convert">تغيير الصيغة</a>
+                    <a href="tools.html#filters">فلاتر وتأثيرات</a>
+                    <a href="tools.html#blur">تمويه الصورة</a>
+                    <a href="tools.html#lockscreen">معاينة شاشة القفل</a>
+                    <a href="tools.html#avatar">صورة بروفایل دائرية</a>
+                    <a href="tools.html#resize">تغيير أبعاد الصورة</a>
+                    <a href="tools.html#free-crop">قص حر</a>
+                    <a href="tools.html#rotate">تدوير وقلب</a>
+                    <a href="tools.html#qr">صانع رمز QR</a>
+                    <a href="tools.html#text">إضافة نص</a>
+                    <a href="tools.html#collage">كولاج</a>
+                    <a href="tools.html#watermark">علامة مائية</a>
+                    <a href="tools.html#pdf">صور إلى PDF</a>
                 </div>
             </div>
             <a href="tools.html" class="btn-primary">الدخول إلى الأدوات</a>
@@ -296,7 +311,7 @@
             <div class="footer-col">
                 <h4>روابط سريعة</h4>
                 <ul>
-                    <li><a href="tools.html">أدوات مجانية</a></li>
+                    <li><a href="tools.html">أدوات مجانية (18)</a></li>
                     <li><a href="https://play.google.com/store/apps/dev?id=8729086594223024187" target="_blank">صفحة المطور (Google Play)</a></li>
                     <li><a href="#about">عن الشركة</a></li>
                     <li><a href="#privacy">سياسة الخصوصية</a></li>
