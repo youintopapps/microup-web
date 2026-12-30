@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أدوات مجانية للصور والخلفيات | MicroUp Studios</title>
+<meta name="description" content="10 أدوات مجانية للصور والخلفيات تعمل داخل متصفحك: قص، ضغط، تحويل صيغ، فلاتر، خلفية باسمك والمزيد.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Inter:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121212;--card:#2a2a2a;--bar:#18181c;--blue:#0078f2;--muted:#ccc;--border:#333}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo','Inter',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#fff;line-height:1.6}
+[hidden]{display:none!important}
+header{background:var(--bar);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 5%}
+.brand{font-family:'Inter',sans-serif;font-weight:900;font-size:1.6rem;direction:ltr;color:#fff;text-decoration:none}
+.brand span{color:var(--blue)}
+header nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.9rem;margin-inline-start:18px}
+main{max-width:1200px;margin:0 auto;padding:40px 5% 60px}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:900}
+.sub{color:var(--muted);margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(45%,200px),1fr));gap:14px}
+.tool{background:var(--card);color:#fff;border:1px solid transparent;border-radius:12px;padding:18px;font-size:1rem;font-weight:700;cursor:pointer;text-align:start;transition:.2s}
+.tool i{display:block;font-style:normal;font-size:1.8rem;margin-bottom:6px}
+.tool:hover{transform:translateY(-3px);border-color:var(--blue)}
+.tool.on{border-color:var(--blue);background:#173552}
+#work{margin-top:36px;background:var(--bar);border:1px solid var(--border);border-radius:14px;padding:24px;scroll-margin-top:12px}
+#work h2{border-inline-start:4px solid var(--blue);padding-inline-start:12px;margin-bottom:20px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:start}
+label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:14px}
+input,select{display:block;width:100%;margin-top:6px;background:var(--card);color:#fff;border:1px solid var(--border);border-radius:6px;padding:9px}
+input[type=range]{padding:0;accent-color:var(--blue)}
+input[type=color]{height:44px;padding:4px}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:0;border-radius:4px;padding:12px 28px;font-weight:900;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.4;cursor:default}
+.view{text-align:center}
+canvas{max-width:100%;max-height:70vh;border-radius:8px}
+#info{color:var(--muted);font-size:.85rem;margin:10px 0}
+#swatches{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+#swatches button{border:1px solid #555;border-radius:8px;padding:22px 10px 6px;cursor:pointer;font-family:monospace;color:#fff;text-shadow:0 0 4px #000}
+#cta{margin-top:18px;padding:16px;border:1px dashed var(--blue);border-radius:10px}
+#cta a{margin-top:8px}
+footer{background:var(--bar);border-top:1px solid var(--border);text-align:center;padding:24px;color:var(--muted);font-size:.8rem}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">MICRO<span>UP</span></a>
+  <nav><a href="/#projects">إصداراتنا</a><a href="/#about">عن الشركة</a><a href="/#contact">تواصل معنا</a></nav>
+</header>
+<main>
+  <h1>أدوات مجانية للصور والخلفيات</h1>
+  <p class="sub">كل المعالجة تتم داخل متصفحك، وصورك لا تُرفع إلى أي خادم.</p>
+  <div class="grid" id="list"></div>
+  <section id="work" hidden>
+    <h2 id="title"></h2>
+    <div class="cols">
+      <div id="controls"></div>
+      <div class="view">
+        <canvas id="cv"></canvas>
+        <p id="info"></p>
+        <div id="swatches"></div>
+        <button class="btn" id="dl">تحميل</button>
+        <div id="cta" hidden>بدك خلفيات أكثر؟<br><a class="btn" target="_blank" rel="noopener" href="https://play.google.com/store/apps/dev?id=8729086594223024187">تطبيقاتنا على Google Play</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>© 2026 MicroUp Studios. صُنع في غزة، فلسطين.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('cv'), g=cv.getContext('2d',{willReadFrequently:true});
+let img=null, tool=null, ticket=0;
+
+const range=(id,label,min,max,val)=>({id,label,type:'range',min,max,value:val});
+const color=(id,label,val)=>({id,label,type:'color',value:val});
+const select=(id,label,options)=>({id,label,type:'select',options});
+const phones=select('size','مقاس الشاشة',[['1080x2400','أندرويد \u20661080×2400\u2069'],['1440x3200','أندرويد \u20661440×3200\u2069'],['1170x2532','آيفون \u20661170×2532\u2069'],['1290x2796','آيفون \u20661290×2796\u2069']]);
+const pos=[range('z','تكبير',100,300,100),range('x','تحريك أفقي',0,100,50),range('y','تحريك عمودي',0,100,50)];
+
+function size(w,h){cv.width=w;cv.height=h}
+function cover(w,h,v={}){
+  const s=Math.max(w/img.width,h/img.height)*((v.z||100)/100);
+  const dw=img.width*s, dh=img.height*s;
+  g.drawImage(img,(w-dw)*((v.x??50)/100),(h-dh)*((v.y??50)/100),dw,dh);
+}
+function original(){size(img.width,img.height);g.drawImage(img,0,0)}
+function gradient(w,h,v){
+  const a=v.angle*Math.PI/180, dx=Math.cos(a), dy=Math.sin(a), r=(Math.abs(w*dx)+Math.abs(h*dy))/2;
+  const gr=g.createLinearGradient(w/2-dx*r,h/2-dy*r,w/2+dx*r,h/2+dy*r);
+  gr.addColorStop(0,v.c1);gr.addColorStop(1,v.c2);
+  g.fillStyle=gr;g.fillRect(0,0,w,h);
+}
+const dims=v=>v.size.split('x').map(Number);
+
+const tools=[
+{name:'خلفية باسمك',icon:'✍️',image:false,controls:[{id:'text',label:'اكتب اسمك',type:'text',value:'MicroUp'},color('c1','اللون الأول','#0078f2'),color('c2','اللون الثاني','#12002f'),color('tc','لون الاسم','#ffffff'),range('angle','اتجاه التدرج',0,360,90),range('fs','حجم الخط',40,300,170),phones],
+ draw(v){const[w,h]=dims(v);size(w,h);gradient(w,h,v);g.fillStyle=v.tc;g.textAlign='center';g.textBaseline='middle';g.direction=/[\u0600-\u06FF]/.test(v.text)?'rtl':'ltr';g.font=`900 ${v.fs}px Cairo, sans-serif`;g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=30;g.fillText(v.text,w/2,h/2,w*.9);g.shadowBlur=0}},
+{name:'قص على مقاس الموبايل',icon:'📱',image:true,controls:[phones,...pos],
+ draw(v){const[w,h]=dims(v);size(w,h);cover(w,h,v)}},
+{name:'خلفيات متدرجة',icon:'🎨',image:false,controls:[color('c1','اللون الأول','#ff4d6d'),color('c2','اللون الثاني','#3a0ca3'),range('angle','الاتجاه',0,360,120),phones],
+ draw(v){const[w,h]=dims(v);size(w,h);gradient(w,h,v)}},
+{name:'استخراج الألوان',icon:'🧪',image:true,noDownload:true,controls:[],
+ draw(){original();
+  const t=document.createElement('canvas');t.width=t.height=80;const x=t.getContext('2d');x.drawImage(img,0,0,80,80);
+  const d=x.getImageData(0,0,80,80).data, b={};
+  for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;const k=(d[i]>>5)+','+(d[i+1]>>5)+','+(d[i+2]>>5);const e=b[k]||(b[k]=[0,0,0,0]);e[0]+=d[i];e[1]+=d[i+1];e[2]+=d[i+2];e[3]++}
+  Object.values(b).sort((a,c)=>c[3]-a[3]).slice(0,6).forEach(e=>{const hex='#'+[0,1,2].map(i=>Math.round(e[i]/e[3]).toString(16).padStart(2,'0')).join('');const s=document.createElement('button');s.style.background=hex;s.textContent=hex;s.onclick=()=>navigator.clipboard?.writeText(hex).then(()=>$('info').textContent='تم نسخ '+hex);$('swatches').append(s)});
+  $('info').textContent='اضغط على أي لون لنسخ الكود'}},
+{name:'ضغط الصور',icon:'🗜️',image:true,controls:[range('q','الجودة',10,100,70),select('fmt','الصيغة',[['image/jpeg','JPG'],['image/webp','WebP']])],
+ draw(v){size(img.width,img.height);if(v.fmt==='image/jpeg'){g.fillStyle='#fff';g.fillRect(0,0,img.width,img.height)}g.drawImage(img,0,0)}},
+{name:'تغيير الصيغة',icon:'🔄',image:true,controls:[select('fmt','الصيغة المطلوبة',[['image/png','PNG'],['image/jpeg','JPG'],['image/webp','WebP']])],
+ draw(v){size(img.width,img.height);if(v.fmt==='image/jpeg'){g.fillStyle='#fff';g.fillRect(0,0,img.width,img.height)}g.drawImage(img,0,0)}},
+{name:'فلاتر وتأثيرات',icon:'✨',image:true,controls:[select('f','الفلتر',[['none','بدون'],['gray','أبيض وأسود'],['sepia','قديم'],['invert','عكس الألوان'],['warm','دافئ'],['cool','بارد']]),range('br','السطوع',50,150,100),range('co','التباين',50,150,100)],
+ draw(v){original();const im=g.getImageData(0,0,cv.width,cv.height),d=im.data,br=v.br/100,co=v.co/100;
+  for(let i=0;i<d.length;i+=4){let r=d[i],gg=d[i+1],b=d[i+2];
+   if(v.f==='gray')r=gg=b=.299*r+.587*gg+.114*b;
+   else if(v.f==='sepia')[r,gg,b]=[.393*r+.769*gg+.189*b,.349*r+.686*gg+.168*b,.272*r+.534*gg+.131*b];
+   else if(v.f==='invert'){r=255-r;gg=255-gg;b=255-b}
+   else if(v.f==='warm'){r+=25;b-=25}
+   else if(v.f==='cool'){r-=25;b+=25}
+   d[i]=(r*br-128)*co+128;d[i+1]=(gg*br-128)*co+128;d[i+2]=(b*br-128)*co+128}
+  g.putImageData(im,0,0)}},
+{name:'تمويه الصورة',icon:'🌫️',image:true,controls:[range('b','قوة التمويه',0,100,35)],
+ draw(v){original();if(!+v.b)return;
+  // تصغير ثم تكبير على مراحل (يعمل على كل المتصفحات)
+  const k=1+v.b/3, steps=[cv];let w=cv.width,h=cv.height;const tw=Math.max(1,w/k),th=Math.max(1,h/k);
+  const make=(src,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);return c};
+  let cur=cv;while(w/2>tw&&h/2>th){w/=2;h/=2;cur=make(cur,w,h);steps.push(cur)}
+  cur=make(cur,tw,th);
+  for(let i=steps.length-1;i>0;i--)cur=make(cur,steps[i].width,steps[i].height);
+  g.imageSmoothingQuality='high';g.drawImage(cur,0,0,cv.width,cv.height)}},
+{name:'معاينة شاشة القفل',icon:'🔒',image:true,controls:[...pos,color('tc','لون الساعة','#ffffff')],
+ draw(v){size(1080,2400);cover(1080,2400,v);const now=new Date();g.fillStyle=v.tc;g.textAlign='center';g.textBaseline='middle';g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=20;
+  g.direction='rtl';g.font='700 54px Cairo, sans-serif';g.fillText(now.toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'}),540,330);
+  g.direction='ltr';g.font='700 250px Inter, sans-serif';g.fillText(now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),540,510);
+  g.shadowBlur=0;g.fillRect(390,2340,300,12)}},
+{name:'صورة بروفايل دائرية',icon:'👤',image:true,controls:[...pos,color('ring','لون الإطار','#0078f2'),range('rw','سمك الإطار',0,60,20)],
+ draw(v){size(1080,1080);g.save();g.beginPath();g.arc(540,540,540,0,7);g.clip();cover(1080,1080,v);g.restore();if(+v.rw){g.lineWidth=v.rw;g.strokeStyle=v.ring;g.beginPath();g.arc(540,540,540-v.rw/2,0,7);g.stroke()}}}
+];
+
+const values=()=>Object.fromEntries([...$('controls').querySelectorAll('[data-id]')].map(e=>[e.dataset.id,e.value]));
+const toBlob=(type,q)=>new Promise(r=>cv.toBlob(r,type,q));
+const kb=n=>n>1048576?(n/1048576).toFixed(2)+' MB':Math.round(n/1024)+' KB';
+
+async function render(){
+  const t=++ticket, ready=!tool.image||img;
+  cv.hidden=!ready;$('dl').hidden=tool.noDownload;$('dl').disabled=!ready;$('swatches').textContent='';
+  $('info').textContent=ready?'':'اختر صورة للبدء';
+  if(!ready)return;
+  const v=values();tool.draw(v);
+  if(v.q){const b=await toBlob(v.fmt,v.q/100);if(t===ticket)$('info').textContent=`الأصلية: ${kb(img.fileSize)} ← الناتجة: ${kb(b.size)}`}
+}
+
+function load(file){
+  if(!file)return;
+  const url=URL.createObjectURL(file), el=new Image(), t=tool;
+  el.onload=()=>{
+    const s=Math.min(1,4096/Math.max(el.width,el.height));
+    const c=document.createElement('canvas');c.width=Math.round(el.width*s);c.height=Math.round(el.height*s);
+    c.getContext('2d').drawImage(el,0,0,c.width,c.height);c.fileSize=file.size;
+    URL.revokeObjectURL(url);img=c;if(t===tool)render();
+  };
+  el.onerror=()=>{URL.revokeObjectURL(url);$('info').textContent='تعذر فتح هذا الملف، جرّب صورة JPG أو PNG'};
+  el.src=url;
+}
+
+function open(t,btn){
+  tool=t;
+  document.querySelectorAll('.tool').forEach(b=>b.classList.toggle('on',b===btn));
+  $('work').hidden=false;$('cta').hidden=true;$('title').textContent=t.name;
+  const box=$('controls');box.textContent='';
+  const all=t.image?[{id:'file',label:'اختر صورة',type:'file'},...t.controls]:t.controls;
+  for(const c of all){
+    const l=document.createElement('label');l.textContent=c.label;
+    const e=document.createElement(c.type==='select'?'select':'input');
+    if(c.type==='select')c.options.forEach(([v,n])=>e.add(new Option(n,v)));
+    else{e.type=c.type;if(c.type==='range'){e.min=c.min;e.max=c.max}if(c.type==='file')e.accept='image/*';else e.value=c.value}
+    if(c.type==='file')e.onchange=()=>load(e.files[0]);
+    else{e.dataset.id=c.id;e.oninput=render}
+    l.append(e);box.append(l);
+  }
+  render();$('work').scrollIntoView();
+}
+
+$('dl').onclick=async()=>{
+  const v=values(), blob=await toBlob(v.fmt||'image/png',v.q?v.q/100:.95);
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='microup.'+blob.type.split('/')[1].replace('jpeg','jpg');
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+  $('cta').hidden=false;
+};
+
+document.fonts.ready.then(()=>{if(tool)render()});
+document.fonts.addEventListener("loadingdone",()=>{if(tool)render()});
+for(const t of tools){
+  const b=document.createElement('button');b.className='tool';
+  const i=document.createElement('i');i.textContent=t.icon;b.append(i,t.name);
+  b.onclick=()=>open(t,b);$('list').append(b);
+}
+</script>
+</body>
+</html>
