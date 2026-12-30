@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استوديو النصوص | MicroUp Studios</title>
+<meta name="description" content="9 أدوات نصوص مجانية بالعربي: عداد الكلمات، إزالة التشكيل، التفقيط، زخرفة الأسماء وغيرها، داخل متصفحك.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Inter:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121212;--card:#24242c;--bar:#18181c;--blue:#0078f2;--muted:#b9b9c4;--border:#32323c}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo','Inter',sans-serif}
+body{background:radial-gradient(ellipse at 50% -10%,#10284a,transparent 55%),var(--bg);color:#fff;line-height:1.6;min-height:100vh}
+[hidden]{display:none!important}
+header{background:var(--bar);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 3%}
+.brand{font-family:'Inter',sans-serif;font-weight:900;font-size:1.5rem;direction:ltr;color:#fff;text-decoration:none}
+.brand span,h1 span{color:var(--blue)}
+header nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.9rem;margin-inline-start:18px}
+h1{font-size:1.3rem;font-weight:900}
+.studio{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;max-width:1320px;margin:18px auto;padding:0 2%}
+#side{display:flex;flex-direction:column;gap:8px;align-self:start}
+.item{display:flex;align-items:center;gap:12px;background:var(--bar);border:1px solid var(--border);border-radius:14px;padding:6px;color:#fff;cursor:pointer;text-align:start;transition:.2s}
+.item:hover{border-color:var(--blue);transform:translateX(-4px)}
+.item.on{background:linear-gradient(90deg,#10325c,#1b4a85);border-color:var(--blue)}
+.item svg{width:84px;flex:none;aspect-ratio:200/120;background:#20212b;border-radius:10px}
+.item b{font-size:.95rem}
+#panel{background:var(--bar);border:1px solid var(--border);border-radius:20px;padding:22px;align-self:start;min-width:0}
+.top{display:flex;gap:18px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.top svg{width:170px;aspect-ratio:200/120;background:radial-gradient(circle,#2b3350,#18181f);border-radius:14px}
+.top div{flex:1;min-width:200px}
+.top h2{font-size:1.5rem;font-weight:900}
+.top p{color:var(--muted)}
+input,select,textarea{width:100%;background:var(--card);color:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:1rem}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--blue)}
+textarea{min-height:120px;resize:vertical;unicode-bidi:plaintext}
+input[type=range]{padding:0;accent-color:var(--blue)}
+input[type=color]{height:44px;padding:4px}
+label{display:block;font-size:.85rem;color:var(--muted)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{background:var(--card);color:#fff;border:1px solid var(--border);border-radius:30px;padding:6px 16px;cursor:pointer;font-weight:700;font-size:.85rem}
+.chip.on{background:var(--blue);border-color:var(--blue)}
+.btn{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:8px;padding:9px 20px;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.5}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px;margin-top:12px}
+.card{background:var(--card);color:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 8px;font-size:1.15rem;cursor:pointer;overflow-wrap:anywhere;unicode-bidi:plaintext;animation:up .3s both}
+.card:hover{border-color:var(--blue);background:#1b3150}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--card);border-radius:12px;padding:12px;text-align:center}
+.stat strong{display:block;font-size:1.8rem;color:#6db8ff}
+meter,progress{width:100%;height:10px;accent-color:var(--blue)}
+.diff{margin-top:12px;background:var(--card);border-radius:12px;padding:10px;white-space:pre-wrap;unicode-bidi:plaintext}
+.diff div{padding:2px 8px;border-radius:4px;min-height:1.6em;unicode-bidi:plaintext}
+.add{background:rgba(47,191,113,.22)}.del{background:rgba(229,72,77,.22);text-decoration:line-through}
+canvas{display:block;width:100%;max-width:420px;margin:12px auto;border-radius:16px}
+#info{color:#6db8ff;min-height:1.6em;margin:8px 0;font-size:.9rem}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:.8rem}
+.pulse,.slide,.blink{transform-box:fill-box;transform-origin:center}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+.slide{animation:slide 1.2s ease-in-out infinite}
+.blink{animation:blink 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+@keyframes slide{50%{transform:translateX(-6px)}}
+@keyframes blink{50%{opacity:.2}}
+@keyframes up{from{opacity:0;translate:0 8px}}
+@media(max-width:860px){
+ .studio{grid-template-columns:minmax(0,1fr)}
+ #side{flex-direction:row;overflow-x:auto;padding-bottom:6px}
+ .item{flex:none;width:112px;flex-direction:column;gap:4px;text-align:center}
+ .item:hover{transform:none}
+ .item svg{width:98px}.item b{font-size:.8rem}
+ #panel{padding:14px}.top svg{width:120px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">MICRO<span>UP</span></a>
+  <h1>استوديو <span>النصوص</span></h1>
+  <nav><a href="/">الرئيسية</a><a href="tools.html">أدوات الصور</a></nav>
+</header>
+<div class="studio">
+  <nav id="side" aria-label="الأدوات"></nav>
+  <main id="panel">
+    <div class="top"><span id="pic"></span><div><h2 id="title"></h2><p id="desc"></p></div><button class="btn ghost" id="share">مشاركة الأداة</button></div>
+    <div id="work"></div>
+    <div id="info" role="status"></div>
+  </main>
+</div>
+<footer>© 2026 MicroUp Studios، غزة، فلسطين.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const lines=t=>t.split(/\r?\n/);
+const words=t=>t.match(/[\p{L}\p{M}\p{N}_]+/gu)||[];
+const rand=n=>{const a=new Uint32Array(1),max=Math.floor(4294967296/n)*n;do crypto.getRandomValues(a);while(a[0]>=max);return a[0]%n};
+const toEnDigits=t=>t.replace(/[٠-٩۰-۹]/g,d=>d.charCodeAt(0)&15);
+// تفقيط الأعداد
+function tafqeet(n){
+  const one=['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'];
+  const ten=['','','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'];
+  const hun=['','مئة','مئتان','ثلاثمئة','أربعمئة','خمسمئة','ستمئة','سبعمئة','ثمانمئة','تسعمئة'];
+  const small=x=>{const a=[];if(x>=100)a.push(hun[Math.floor(x/100)]);const r=x%100;if(r){if(r<20)a.push(one[r]);else a.push((r%10?one[r%10]+' و':'')+ten[Math.floor(r/10)])}return a.join(' و')};
+  const scales=[[1e9,'مليار','ملياران','مليارات','ملياراً'],[1e6,'مليون','مليونان','ملايين','مليوناً'],[1e3,'ألف','ألفان','آلاف','ألفاً']];
+  if(n===0)return'صفر';
+  const parts=[];
+  for(const[v,s,two,pl,acc]of scales){
+    const q=Math.floor(n/v);if(!q)continue;n%=v;
+    const r=q%100;
+    if(q===1)parts.push(s);else if(q===2)parts.push(two);
+    else parts.push(small(q).replace(/مئتان$/,'مئتا')+' '+(r>=3&&r<=10?pl:r>=11?acc:s));
+  }
+  if(n)parts.push(small(n));
+  return parts.join(' و');
+}
+const enKeys="`qwertyuiop[]asdfghjkl;'zxcvnm,./";
+const arKeys="ذضصثقفغعهخحجدشسيبلاتنمكطئءؤرىةوزظ";
+const toAr=Object.fromEntries([...enKeys].map((k,i)=>[k,[...arKeys][i]]));toAr.b='لا';
+const toEn=Object.fromEntries(Object.entries(toAr).map(([a,b])=>[b,a]));
+
+const R=(x,y,w,h,f,r=8,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`;
+const P=(d,c,w=4)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const X=(x,y,t,z,f='#fff',dir='rtl')=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="900" fill="${f}" text-anchor="middle" direction="${dir}">${t}</text>`;
+const page=(x,y,w,h)=>R(x,y,w,h,'#f4f1ea',8);
+const rows=(x,y,ws,c='#b9b6ad')=>ws.map((w,i)=>R(x-w,y+i*11,w,5,c,2)).join('');
+const B='#0078f2', L='#6db8ff';
+const art={
+ count:page(52,14,70,92)+rows(112,28,[50,40,50,34,46,28])+`<g class="pulse"><circle cx="138" cy="76" r="28" fill="${B}"/>`+X(138,79,'125',18)+X(138,93,'كلمة',11)+'</g>',
+ clean:page(112,18,66,84)+[[168,30,30],[152,41,26],[172,58,48],[150,69,22],[164,88,38]].map(a=>R(a[0]-a[2],a[1],a[2],5,'#c98b8b',2)).join('')+'<g class="slide">'+P('M104 60H92m6 -6l-6 6l6 6',L)+'</g>'+page(20,18,66,84)+rows(76,32,[46,46,46,46,46],'#4f9f7a'),
+ tashkeel:'<g class="blink">'+X(147,74,'عَلَّمَ',34,'#8d8d99')+'</g>'+P('M108 62H92m7 -7l-7 7l7 7',L)+X(52,74,'علم',36),
+ compare:page(108,16,70,88)+rows(168,30,[48,48,48,48,48,48])+R(120,52,48,5,'#e5484d',2,'class="blink"')+page(22,16,70,88)+rows(82,30,[48,48,48,48,48,48])+R(34,63,48,5,'#2fbf71',2,'class="blink"'),
+ keyboard:R(20,20,160,80,'#34343f',12)+[0,1,2,3,4].map(i=>R(30+i*29,30,24,24,'#f4f1ea',5)+X(42+i*29,47,'ضصثقف'[i],13,'#222')).join('')+'<g class="pulse">'+R(30,62,82,28,B,6)+X(71,81,'مرحبا',15)+'</g>'+R(118,62,52,28,'#55555f',6)+X(144,81,'lvpfh',12,'#ddd','ltr'),
+ tafqeet:R(18,22,164,76,'#f4f1ea',8)+R(30,34,50,20,'#fff',4,`stroke="${B}" stroke-width="2"`)+X(55,49,'250',14,'#222','ltr')+X(120,72,'مئتان وخمسون',15,'#222')+P('M32 82H168','#b9b6ad',2)+'<g class="slide">'+P('M34 90q8 -8 14 0t18 -2','#0b4f9c',2)+'</g>',
+ digits:R(116,30,60,60,'#f4f1ea',12)+X(146,72,'5',36,'#222','ltr')+R(24,30,60,60,B,12)+X(54,72,'٥',36)+'<g class="slide">'+P('M94 50h14m-6 -6l6 6l-6 6M108 72H94m6 -6l-6 6l6 6',L,3)+'</g>',
+ decorate:R(34,28,132,64,'none',14,`stroke="${B}" stroke-width="3"`)+'<g class="pulse">'+X(100,71,'أحمد',30)+'</g>'+[[34,28,9],[166,92,9],[168,24,6],[30,94,5]].map(([x,y,r])=>`<path d="M${x} ${y-r}q1 ${r} ${r} ${r}q-${r-1} 0 -${r} ${r}q0 -${r} -${r} -${r}q${r} 0 ${r} -${r}z" fill="#ffd166"/>`).join(''),
+ password:P('M76 56V42a24 24 0 0 1 48 0v14','#b9b6ad',9)+R(62,54,76,52,B,10)+[0,1,2,3].map(i=>`<circle cx="${79+i*14}" cy="80" r="4.5" fill="#fff" class="blink" style="animation-delay:${i*.2}s"/>`).join('')
+};
+
+// ===== أدوات بناء الواجهة =====
+function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+const note=t=>$('info').textContent=t;
+async function copy(t){if(!t)return;try{await navigator.clipboard.writeText(t);note('تم النسخ ✓')}catch(e){note('تعذر النسخ، حدّد النص وانسخه يدوياً')}}
+function download(blob,name){const a=el('a',{href:URL.createObjectURL(blob),download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+const area=(ph,value='')=>el('textarea',{placeholder:ph,value,ariaLabel:ph});
+const field=(label,input)=>el('label',{},label,input);
+function chips(list,onPick,multi=false,on=[list[0][0]]){
+  const set=new Set(on),box=el('div',{className:'chips'});
+  for(const[v,n]of list){const b=el('button',{className:'chip'+(set.has(v)?' on':'')},n);b.onclick=()=>{
+    if(multi){set.has(v)?set.delete(v):set.add(v);b.classList.toggle('on')}else{set.clear();set.add(v);[...box.children].forEach(c=>c.classList.toggle('on',c===b))}
+    onPick(multi?set:v)};box.append(b)}
+  box.value=set;return box;
+}
+// مدخل ← نتيجة مع نسخ وتحميل
+function io(w,fn,{ph='اكتب أو الصق النص هنا...',extra=[]}={}){
+  const src=area(ph),out=area('النتيجة');out.readOnly=true;
+  const run=()=>{out.value=src.value?fn(src.value):'';note('')};
+  src.oninput=run;
+  w.append(src,...extra,out,el('div',{className:'chips'},el('button',{className:'btn',onclick:()=>copy(out.value)},'نسخ النتيجة'),el('button',{className:'btn ghost',onclick:()=>out.value&&download(new Blob(['\ufeff'+out.value],{type:'text/plain'}),'microup.txt')},'تحميل TXT'),el('button',{className:'btn ghost',onclick:()=>{src.value='';run()}},'مسح')));
+  return run;
+}
+
+// ===== الزخرفة =====
+const joins=/[بتثجحخسشصضطظعغفقكلمنهيئ]/, letter=/[\u0621-\u064A]/;
+const tatweel=(n,k=1)=>Array.from(n).map((c,i,a)=>joins.test(c)&&letter.test(a[i+1]||'')?c+'ـ'.repeat(k):c).join('');
+const marks=(n,m)=>Array.from(n).map(c=>letter.test(c)?c+m:c).join('');
+const marksK=(n,m)=>Array.from(n).map((c,i,a)=>!letter.test(c)?c:c+m+(joins.test(c)&&letter.test(a[i+1]||'')?'ـ':'')).join('');
+const frames=[['★ ',' ★'],['『 ',' 』'],['꧁ ',' ꧂'],['﴾ ',' ﴿'],['♛ ',' ♛'],['✿ ',' ✿'],['⌯ ',' ⌯'],['⟦ ',' ⟧'],['✦•· ',' ·•✦'],['【 ',' 】'],['♡ ',' ♡'],['☾ ',' ☽'],['⚔️ ',' ⚔️'],['🌸 ',' 🌸'],['🔥 ',' 🔥'],['👑 ',' 👑'],['✨ ',' ✨'],['🦋 ',' 🦋'],['『★',' ★』'],['◥◣ ',' ◢◤'],['•°¤ ',' ¤°•'],['ღ ',' ღ'],['彡 ',' 彡'],['۞ ',' ۞']];
+const latin=(n,up,low,dg)=>Array.from(n).map(c=>{const k=c.codePointAt(0);return k>=65&&k<=90?String.fromCodePoint(up+k-65):k>=97&&k<=122?String.fromCodePoint(low+k-97):dg&&k>=48&&k<=57?String.fromCodePoint(dg+k-48):c}).join('');
+function styles(n,kind){
+  const ar=letter.test(n);
+  if(kind==='frames')return frames.map(([a,b])=>a+n+b);
+  if(kind==='letters'){
+    if(!ar)return[latin(n,0x1D400,0x1D41A,0x1D7CE),latin(n,0x1D5D4,0x1D5EE,0x1D7EC),latin(n,0x1D468,0x1D482),latin(n,0x1D4D0,0x1D4EA),latin(n,0x1D56C,0x1D586),latin(n,0xFF21,0xFF41,0xFF10),latin(n,0x1D670,0x1D68A,0x1D7F6),Array.from(n).join('̶')+'̶',Array.from(n).join(' · '),n.toUpperCase().split('').join(' ')];
+    return[tatweel(n),tatweel(n,3),marks(n,'َ'),marks(n,'ِ'),marks(n,'ُ'),marks(n,'ْ'),marks(n,'ً'),marks(n,'ّ'),marks(n,'ۛ'),marks(n,'ٰ'),marks(n,'ۜ'),marksK(n,'َ'),marksK(n,'ِ'),marksK(n,'ُ'),marksK(n,'ّ'),marksK(n,'ۣ'),marks(n,'ٓ'),marks(n,'ۘ')];
+  }
+  const k=ar?tatweel(n):latin(n,0x1D4D0,0x1D4EA);
+  return[`꧁༺ ${k} ༻꧂`,`★彡 ${k} 彡★`,`▁▂▃ ${k} ▃▂▁`,`◦•●◉✿ ${k} ✿◉●•◦`,`»»——⍟ ${k} ⍟——««`,`┊✧ ${ar?marks(n,'ِ'):k} ✧┊`,`꧁𓊈 ${k} 𓊉꧂`,`⫷ ${ar?marks(n,'ُ'):k} ⫸`,`ıllıllı ${k} ıllıllı`,`✧･ﾟ: ${k} :･ﾟ✧`,`╰☆☆ ${k} ☆☆╮`,`⊱✠⊰ ${ar?tatweel(n,2):k} ⊱✠⊰`];
+}
+function decorateStyles(w){
+  const name=el('input',{value:'أحمد',ariaLabel:'الاسم',placeholder:'اكتب الاسم'}),grid=el('div',{className:'cards'});let kind='mix';
+  const run=()=>{const n=name.value.trim();grid.textContent='';if(n)for(const s of styles(n,kind))grid.append(el('button',{className:'card',onclick:()=>copy(s)},s))};
+  name.oninput=run;
+  w.append(name,chips([['mix','فخمة'],['letters','حركات وحروف'],['frames','إطارات ورموز']],v=>{kind=v;run()}),el('p',{},'اضغط على أي شكل لنسخه'),grid);run();
+}
+let raf=0,rec=null;
+function decorateMotion(w){
+  const name=el('input',{value:'أحمد',ariaLabel:'الاسم'}),c1=el('input',{type:'color',value:'#0078f2'}),c2=el('input',{type:'color',value:'#2a0a5e'}),tc=el('input',{type:'color',value:'#ffffff'});
+  const cv=el('canvas',{width:720,height:720}),g=cv.getContext('2d');let fx='glow',t0=performance.now();
+  const stars=Array.from({length:40},()=>[Math.random()*720,Math.random()*720,2+Math.random()*4,50+Math.random()*90]);
+  const frame=now=>{
+    const t=(now-t0)/1000,gr=g.createLinearGradient(0,0,720,720);gr.addColorStop(0,c1.value);gr.addColorStop(1,c2.value);g.fillStyle=gr;g.fillRect(0,0,720,720);
+    g.save();g.textAlign='center';g.textBaseline='middle';g.direction=letter.test(name.value)?'rtl':'ltr';g.font='900 150px Cairo, sans-serif';
+    const n=name.value,tw=Math.min(640,g.measureText(n).width);let x=360,y=360;g.fillStyle=tc.value;
+    if(fx==='glow'){g.shadowColor=tc.value;g.shadowBlur=20+25*(1+Math.sin(t*3))}
+    if(fx==='pulse'){g.translate(360,360);const s=1+.12*Math.sin(t*5);g.scale(s,s);x=y=0}
+    if(fx==='jump')y-=Math.abs(Math.sin(t*3.5))*110;
+    if(fx==='swing'){g.translate(360,360);g.rotate(Math.sin(t*2.5)*.18);x=y=0}
+    if(fx==='write'){const k=Math.min(1,(t%4)/2.5),rtl=g.direction==='rtl';g.beginPath();g.rect(rtl?360+tw/2-tw*k-10:360-tw/2-10,0,tw*k+20,720);g.clip()}
+    if(fx==='rainbow')g.fillStyle=`hsl(${t*120%360} 95% 70%)`;
+    g.fillText(n,x,y,640);g.restore();
+    if(fx==='stars'){g.fillStyle='#fff';for(const[sx,sy,r,v]of stars){g.globalAlpha=.8;g.beginPath();g.arc(sx,(sy+t*v)%720,r,0,7);g.fill()}g.globalAlpha=1}
+    raf=requestAnimationFrame(frame);
+  };
+  const dl=el('button',{className:'btn'},'تحميل فيديو');
+  dl.onclick=()=>{
+    if(!window.MediaRecorder||!cv.captureStream){note('متصفحك لا يدعم تسجيل الفيديو');return}
+    const type=['video/mp4','video/webm'].find(m=>MediaRecorder.isTypeSupported(m)),parts=[];
+    const r=rec=new MediaRecorder(cv.captureStream(30),type?{mimeType:type}:{});
+    r.ondataavailable=e=>e.data.size&&parts.push(e.data);
+    r.onstop=()=>{dl.disabled=false;if(r.cancelled)return;const b=new Blob(parts,{type:r.mimeType});download(b,'microup.'+(b.type.includes('mp4')?'mp4':'webm'));note('تم تجهيز الفيديو ✓')};
+    t0=performance.now();dl.disabled=true;note('جاري التسجيل (4 ثوانٍ)...');r.start();setTimeout(()=>r.state==='recording'&&r.stop(),4000);
+  };
+  w.append(name,chips([['glow','توهج'],['write','كتابة'],['pulse','نبض'],['jump','قفز'],['swing','تأرجح'],['rainbow','ألوان'],['stars','نجوم']],v=>{fx=v;t0=performance.now()}),
+    el('div',{className:'row'},field('لون الخلفية',c1),field('اللون الثاني',c2),field('لون الاسم',tc)),cv,el('div',{className:'chips'},dl));
+  raf=requestAnimationFrame(frame);
+}
+
+// ===== الأدوات =====
+const tools=[
+{id:'decorate',name:'زخرفة الأسماء',desc:'أكثر من 50 شكلاً، وأسماء متحركة بتتحمل فيديو.',build(w){
+  const box=el('div'),show=v=>{stop();box.textContent='';(v==='s'?decorateStyles:decorateMotion)(box)};
+  w.append(chips([['s','زخارف'],['m','حركات']],show),box);show('s')}},
+{id:'count',name:'عداد الكلمات',desc:'أرقام فورية، وحدود المنصات، وأكثر الكلمات تكراراً.',build(w){
+  const src=area('اكتب أو الصق النص هنا...'),stats=el('div',{className:'stats'}),lim=el('div'),top=el('div',{className:'chips'});
+  const run=()=>{const t=src.value,list=words(t),n=list.length,ch=Array.from(t).length;stats.textContent='';
+    for(const[k,v]of[['كلمة',n],['حرف',ch],['بدون مسافات',Array.from(t.replace(/\s/g,'')).length],['سطر',t?lines(t).length:0],['دقيقة قراءة',n?Math.ceil(n/200):0],['دقيقة إلقاء',n?Math.ceil(n/130):0]])stats.append(el('div',{className:'stat'},el('strong',{},String(v)),k));
+    lim.textContent='';for(const[k,m]of[['منشور X',280],['وصف إنستغرام',2200],['وصف تطبيق قصير',80]])lim.append(el('label',{},`${k}: ${ch} / ${m}${ch>m?' (تجاوزت الحد)':''}`,el('progress',{max:m,value:Math.min(ch,m)})));
+    const c={};list.filter(x=>x.length>2).forEach(x=>c[x]=(c[x]||0)+1);top.textContent='';Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,8).forEach(([k,v])=>top.append(el('span',{className:'chip'},`${k} × ${v}`)))};
+  src.oninput=run;w.append(src,stats,lim,top);run()}},
+{id:'clean',name:'تنظيف النص',desc:'اختر شو بدك تنظف، والنتيجة فورية.',build(w){
+  let set;const c=chips([['sp','الفراغات الزائدة'],['dup','الأسطر المكررة'],['empty','الأسطر الفارغة'],['url','الروابط'],['emoji','الإيموجي'],['num','الأرقام'],['punct','علامات الترقيم'],['sort','ترتيب أبجدي']],()=>run(),true,['sp','dup']);set=c.value;
+  const run=io(w,t=>{if(set.has('url'))t=t.replace(/https?:\/\/\S+/g,'');if(set.has('emoji'))t=t.replace(/[\p{Extended_Pictographic}\u200D\uFE0F]/gu,'');if(set.has('num'))t=t.replace(/[0-9٠-٩]/g,'');if(set.has('punct'))t=t.replace(/[.,!?;:،؛؟"'«»()\[\]{}\-_…]/g,'');
+    let a=lines(t);if(set.has('sp'))a=a.map(l=>l.replace(/[ \t]+/g,' ').trim());if(set.has('empty'))a=a.filter(l=>l.trim());if(set.has('dup')){const s=new Set();a=a.filter(l=>!l||!s.has(l)&&s.add(l))}if(set.has('sort'))a.sort((x,y)=>x.localeCompare(y,'ar',{numeric:true}));return a.join('\n')},{extra:[c]})}},
+{id:'tashkeel',name:'إزالة التشكيل',desc:'احذف الحركات، ووحّد الحروف إذا بدك.',build(w){
+  let set;const c=chips([['h','الحركات'],['s','الشدّة'],['t','التطويل ـ'],['a','توحيد أ إ آ'],['y','ى ← ي'],['m','ة ← ه']],()=>run(),true,['h','s','t']);set=c.value;
+  const run=io(w,t=>{if(set.has('h'))t=t.replace(/[\u0610-\u061A\u064B-\u0650\u0652-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E4\u06E7\u06E8\u06EA-\u06ED]/g,'');if(set.has('s'))t=t.replace(/\u0651/g,'');if(set.has('t'))t=t.replace(/\u0640/g,'');if(set.has('a'))t=t.replace(/[أإآ]/g,'ا');if(set.has('y'))t=t.replace(/ى/g,'ي');if(set.has('m'))t=t.replace(/ة/g,'ه');return t},{extra:[c]})}},
+{id:'compare',name:'مقارنة نصين',desc:'الأخضر انضاف، والأحمر انحذف.',build(w){
+  const a=area('النص القديم'),b=area('النص الجديد'),out=el('div',{className:'diff'});let mode='w';
+  const run=()=>{out.textContent='';const sp=mode==='w'?t=>t.split(/(\s+)/).filter(Boolean):lines,x=sp(a.value),y=sp(b.value);if(!a.value&&!b.value)return;
+    if(x.length*y.length>4e6){note('النص طويل، جرّب المقارنة بالأسطر');return}note('');
+    const m=Array.from({length:x.length+1},()=>new Uint16Array(y.length+1));for(let i=x.length-1;i>=0;i--)for(let j=y.length-1;j>=0;j--)m[i][j]=x[i]===y[j]?m[i+1][j+1]+1:Math.max(m[i+1][j],m[i][j+1]);
+    let i=0,j=0;const put=(t,c)=>out.append(el(mode==='w'?'span':'div',{className:c},t));
+    while(i<x.length||j<y.length){if(i<x.length&&j<y.length&&x[i]===y[j]){put(x[i],'');i++;j++}else if(j<y.length&&(i===x.length||m[i][j+1]>=m[i+1][j]))put(y[j++],'add');else put(x[i++],'del')}};
+  a.oninput=b.oninput=run;w.append(el('div',{className:'row'},a,b),chips([['w','كلمة بكلمة'],['l','سطر بسطر']],v=>{mode=v;run()}),out)}},
+{id:'keyboard',name:'كتبت بلغة غلط؟',desc:'يعرف الاتجاه لحاله ويصحّح الكلام.',build(w){
+  let mode='auto';const run=io(w,t=>{const ar=mode==='auto'?!letter.test(t):mode==='ar';return ar?Array.from(t).map(c=>toAr[c.toLowerCase()]??c).join(''):Array.from(t.replace(/لا/g,'b')).map(c=>toEn[c]??c).join('')},{ph:'مثال: lvpfh',extra:[chips([['auto','تلقائي'],['ar','إلى عربي'],['en','إلى إنجليزي']],v=>{mode=v;run()})]})}},
+{id:'tafqeet',name:'تفقيط الأرقام',desc:'الرقم كتابةً، مع العملة للفواتير والعقود.',build(w){
+  const cur={none:null,ils:['شيكل','شيكلان','شواكل','شيكلاً'],usd:['دولار','دولاران','دولارات','دولاراً'],jod:['دينار','ديناران','دنانير','ديناراً'],sar:['ريال','ريالان','ريالات','ريالاً']};let c='none',only=new Set();
+  const run=io(w,t=>{const s=toEnDigits(t).replace(/[,،\s]/g,'');if(!/^\d{1,12}$/.test(s))return'أدخل عدداً صحيحاً (حتى 12 خانة)';const n=+s;let r=tafqeet(n);const u=cur[c];
+    if(u){const k=n%100;if(n===1)r=u[0]+' واحد';else if(n===2)r=u[1];else r=r.replace(/(ألف|مليون|مليار)ان$/,'$1ا').replace(/مئتان$/,'مئتا').replace(/(ألف|مليون|مليار)اً$/,'$1')+' '+(k>=3&&k<=10?u[2]:k>=11?u[3]:u[0])}
+    return only.size?`فقط ${r} لا غير`:r},{ph:'اكتب الرقم، مثل 2500',extra:[chips([['none','بدون عملة'],['ils','شيكل'],['usd','دولار'],['jod','دينار'],['sar','ريال']],v=>{c=v;run()}),chips([['o','فقط ... لا غير']],v=>{only=v;run()},true,[])]})}},
+{id:'digits',name:'تحويل الأرقام',desc:'عربية أو إنجليزية أو فارسية، مع فواصل الآلاف.',build(w){
+  let to='ar',sep=new Set();const run=io(w,t=>{t=toEnDigits(t);if(sep.size)t=t.replace(/\d{4,}/g,d=>d.replace(/\B(?=(\d{3})+$)/g,','));return to==='en'?t:t.replace(/\d/g,d=>(to==='ar'?'٠١٢٣٤٥٦٧٨٩':'۰۱۲۳۴۵۶۷۸۹')[d])},{extra:[chips([['ar','عربية ١٢٣'],['en','إنجليزية 123'],['fa','فارسية ۱۲۳']],v=>{to=v;run()}),chips([['s','فواصل الآلاف']],v=>{sep=v;run()},true,[])]})}},
+{id:'password',name:'كلمة مرور قوية',desc:'تحكم بالطول والمحتوى، وشوف قوتها.',build(w){
+  const len=el('input',{type:'range',min:8,max:48,value:16}),lbl=el('p'),meter=el('meter',{min:0,max:128,low:60,high:80,optimum:128}),grid=el('div',{className:'cards'});let set;
+  const c=chips([['l','abc'],['u','ABC'],['d','123'],['s','!@#']],()=>run(),true,['l','u','d','s']);set=c.value;
+  const sets={l:'abcdefghijkmnpqrstuvwxyz',u:'ABCDEFGHJKLMNPQRSTUVWXYZ',d:'23456789',s:'!@#$%^&*-_?'};
+  const run=()=>{const pool=[...set].map(k=>sets[k]).join('');grid.textContent='';if(!pool){lbl.textContent='اختر نوعاً واحداً على الأقل';meter.value=0;return}
+    const bits=Math.round(+len.value*Math.log2(pool.length));meter.value=Math.min(128,bits);lbl.textContent=`الطول: ${len.value} · القوة: ${bits<60?'ضعيفة':bits<80?'جيدة':'قوية جداً'}`;
+    for(let i=0;i<6;i++){const p=Array.from({length:+len.value},()=>pool[rand(pool.length)]).join('');grid.append(el('button',{className:'card',dir:'ltr',onclick:()=>copy(p)},p))}};
+  len.oninput=run;w.append(field('الطول',len),c,lbl,meter,grid,el('div',{className:'chips'},el('button',{className:'btn',onclick:run},'توليد جديد')));run()}}
+];
+
+const picture=id=>`<svg viewBox="0 0 200 120" aria-hidden="true">${art[id]}</svg>`;
+let current=null;
+function stop(){cancelAnimationFrame(raf);if(rec?.state==='recording'){rec.cancelled=true;rec.stop()}rec=null;}
+function open(t,scroll){
+  if(current===t)return;stop();current=t;
+  tools.forEach(x=>x.el.classList.toggle('on',x===t));
+  $('pic').innerHTML=picture(t.id);$('title').textContent=t.name;$('desc').textContent=t.desc;note('');
+  $('work').textContent='';t.build($('work'));
+  try{history.replaceState(null,'','#'+t.id)}catch(e){}
+  if(scroll&&innerWidth<=860)$('panel').scrollIntoView({behavior:'smooth'});
+}
+for(const t of tools){t.el=el('button',{className:'item',innerHTML:picture(t.id),onclick:()=>open(t,true)});t.el.append(el('b',{},t.name));$('side').append(t.el)}
+$('share').onclick=async()=>{
+  const base=location.protocol.startsWith('http')?location.origin+location.pathname:'https://microupstudios.com/text-tools.html',url=base+'#'+current.id;
+  try{if(navigator.share)await navigator.share({title:current.name+' | MicroUp Studios',url});else await copy(url)}catch(e){if(e.name!=='AbortError')note(url)}
+};
+const fromHash=()=>open(tools.find(t=>t.id===location.hash.slice(1))||current||tools[0]);
+addEventListener('hashchange',fromHash);fromHash();
+</script>
+</body>
+</html>

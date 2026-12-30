@@ -2567,7 +2567,7 @@ function open(t,btn){
   tool=t;
   document.querySelectorAll('.tool').forEach(b=>b.classList.toggle('on',b===btn));
   $('work').hidden=false;crop=null;imgs=[];cv.style.touchAction=t.out?'none':'auto';cv.style.cursor=t.out?'crosshair':'auto';
-  history.replaceState(null,'','#'+slugs[tools.indexOf(t)]);$('cta').hidden=true;$('title').textContent=t.name;
+  try{history.replaceState(null,'','#'+slugs[tools.indexOf(t)])}catch(e){}$('cta').hidden=true;$('title').textContent=t.name;
   const box=$('controls');box.textContent='';
   const all=t.image?[{id:'file',label:'اختر صورة',type:'file'},...t.controls]:t.controls;
   for(const c of all){
