@@ -249,65 +249,34 @@
 
     <!-- تأثير تساقط الثلج -->
     <script>
-        (() => {
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-            const canvas = document.createElement('canvas');
-            canvas.id = 'snow-canvas';
-            Object.assign(canvas.style, {
-                position: 'fixed',
-                inset: '0',
-                width: '100%',
-                height: '100%',
-                pointerEvents: 'none',
-                zIndex: '900'
-            });
-            document.body.appendChild(canvas);
-
-            const ctx = canvas.getContext('2d');
-            const count = window.innerWidth < 600 ? 25 : 65;
-            const flakes = [];
-
-            const resize = () => {
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                canvas.width = Math.floor(window.innerWidth * dpr);
-                canvas.height = Math.floor(window.innerHeight * dpr);
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            };
-
-            for (let i = 0; i < count; i++) {
-                flakes.push({
-                    x: Math.random() * window.innerWidth,
-                    y: Math.random() * window.innerHeight,
-                    r: 1.2 + Math.random() * 2.8,
-                    vy: 0.6 + Math.random() * 1.4,
-                    vx: -0.4 + Math.random() * 0.8,
-                    a: 0.25 + Math.random() * 0.55
-                });
-            }
-
-            resize();
-            window.addEventListener('resize', resize);
-
-            const tick = () => {
-                ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-                for (const f of flakes) {
-                    f.y += f.vy;
-                    f.x += f.vx + Math.sin(f.y * 0.01) * 0.3;
-                    if (f.y > window.innerHeight) { f.y = -6; f.x = Math.random() * window.innerWidth; }
-                    if (f.x > window.innerWidth) f.x = 0;
-                    if (f.x < 0) f.x = window.innerWidth;
-
-                    ctx.beginPath();
-                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(255,255,255,${f.a})`;
-                    ctx.fill();
-                }
-                requestAnimationFrame(tick);
-            };
-            tick();
-        })();
-    </script>
-
+(() => {
+  const c = document.createElement('canvas');
+  c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:900';
+  document.body.appendChild(c);
+  const x = c.getContext('2d');
+  let w, h, flakes = [];
+  const init = () => {
+    w = c.width = innerWidth;
+    h = c.height = innerHeight;
+    flakes = Array.from({length: w < 600 ? 35 : 80}, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      r: 1.5 + Math.random() * 2.5, s: 0.8 + Math.random() * 1.5, o: 0.4 + Math.random() * 0.5
+    }));
+  };
+  init();
+  addEventListener('resize', init);
+  (function loop() {
+    x.clearRect(0, 0, w, h);
+    x.fillStyle = '#fff';
+    for (const f of flakes) {
+      x.globalAlpha = f.o;
+      x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283); x.fill();
+      f.y += f.s; f.x += Math.sin(f.y * 0.01) * 0.4;
+      if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+    }
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
 </body>
 </html>
