@@ -3,203 +3,253 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="MicroUp Studios — استوديو مستقل لتطوير ألعاب وتطبيقات أندرويد مع 18 أداة مجانية للصور و10 أدوات للنصوص العربية تعمل محلياً في المتصفح.">
+    <meta name="description" content="MicroUp Studios — استوديو مستقل لتطوير ألعاب وتطبيقات أندرويد مع مجموعة متكاملة من الأدوات المجانية تعمل محلياً في المتصفح.">
     <link rel="canonical" href="https://microupstudios.com/">
     <title>الرئيسية | MicroUp Studios</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
             --epic-bg: #121212;
-            --epic-card: #2a2a2a;
+            --epic-surface: #18181c;
+            --epic-card: #222226;
             --epic-blue: #0078f2;
+            --epic-blue-hover: #0066d1;
             --epic-white: #ffffff;
-            --epic-text-muted: #cccccc;
-            --epic-border: #333333;
+            --epic-text-muted: #b8b8c2;
+            --epic-border: #303036;
         }
 
         html { scroll-behavior: smooth; }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', 'Inter', sans-serif; }
-        body { background-color: var(--epic-bg); color: var(--epic-white); line-height: 1.5; overflow-x: hidden; }
+        body { background-color: var(--epic-bg); color: var(--epic-white); line-height: 1.6; overflow-x: hidden; }
 
-        /* --- Navigation Bar --- */
+        /* --- Header --- */
         header {
-            height: 80px;
-            background-color: #18181c;
+            height: 76px;
+            background-color: var(--epic-surface);
             display: flex; justify-content: space-between; align-items: center;
             padding: 0 5%; position: sticky; top: 0; z-index: 1000;
             border-bottom: 1px solid var(--epic-border);
         }
 
-        .logo { display: flex; align-items: center; gap: 15px; }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
         .logo img {
-            width: 60px; height: 60px;
-            border-radius: 50%;
-            object-fit: cover;
+            width: 48px; height: 48px;
+            border-radius: 50%; object-fit: cover;
             border: 2px solid var(--epic-blue);
         }
         .brand-text {
             font-family: 'Inter', sans-serif;
-            font-weight: 900; font-size: 1.8rem;
-            letter-spacing: 1px; color: var(--epic-white); text-transform: uppercase;
+            font-weight: 900; font-size: 1.55rem;
+            letter-spacing: 0.8px; color: var(--epic-white); text-transform: uppercase;
             direction: ltr;
-            display: inline-block;
         }
         .brand-text span { color: var(--epic-blue); }
 
         nav { display: flex; gap: 22px; flex-wrap: wrap; }
-        nav a { color: var(--epic-text-muted); text-decoration: none; font-weight: 700; font-size: 0.85rem; transition: 0.2s; }
+        nav a { color: var(--epic-text-muted); text-decoration: none; font-weight: 700; font-size: 0.88rem; transition: 0.2s; }
         nav a:hover { color: var(--epic-white); }
 
         .btn-cta-nav {
             background-color: var(--epic-blue);
-            color: white; padding: 10px 25px; border-radius: 4px;
-            font-weight: 900; text-decoration: none; font-size: 0.8rem; transition: 0.3s;
+            color: white; padding: 9px 22px; border-radius: 6px;
+            font-weight: 700; text-decoration: none; font-size: 0.85rem; transition: 0.2s;
         }
-        .btn-cta-nav:hover { background-color: #0066d1; }
+        .btn-cta-nav:hover { background-color: var(--epic-blue-hover); }
 
-        /* --- Hero Section --- */
+        /* --- Hero --- */
         .hero {
-            height: 75vh;
-            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.75)),
+            min-height: 62vh;
+            background: linear-gradient(rgba(18,18,18,0.68), rgba(18,18,18,0.88)),
                         url('https://play-lh.googleusercontent.com/zrGrb8s1_wdJ7d8wVjgnRoJDSyCtyfLoJ_zWclgxuTbCSytzFqKyX2DFJTRjmV22ZgI=w7680-h4320-rw');
             background-size: cover; background-position: center;
             display: flex; flex-direction: column; justify-content: center; align-items: center;
-            text-align: center; padding: 0 5%;
+            text-align: center; padding: 60px 5%;
         }
 
-        .hero h1 { font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 900; text-transform: uppercase; margin-bottom: 20px; }
-        .hero p { font-size: 1.2rem; color: var(--epic-text-muted); max-width: 720px; margin-bottom: 40px; }
+        .hero h1 { font-size: clamp(2.2rem, 7vw, 4.4rem); font-weight: 900; text-transform: uppercase; margin-bottom: 16px; letter-spacing: 1px; }
+        .hero p { font-size: 1.1rem; color: var(--epic-text-muted); max-width: 680px; margin-bottom: 32px; }
 
-        .hero-actions { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+        .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
 
         .btn-primary {
             background-color: var(--epic-blue); color: white;
-            padding: 16px 40px; border-radius: 4px;
-            font-weight: 900; text-decoration: none;
-            transition: background 0.3s ease;
+            padding: 13px 32px; border-radius: 6px;
+            font-weight: 700; text-decoration: none; font-size: 0.95rem;
+            transition: background 0.2s ease;
         }
-        .btn-primary:hover { background-color: #0066d1; }
+        .btn-primary:hover { background-color: var(--epic-blue-hover); }
 
         .btn-secondary {
             background-color: rgba(24, 24, 28, 0.85); color: white;
-            padding: 16px 34px; border-radius: 4px; border: 1px solid var(--epic-blue);
-            font-weight: 900; text-decoration: none;
-            transition: 0.3s ease;
+            padding: 13px 28px; border-radius: 6px; border: 1px solid var(--epic-border);
+            font-weight: 700; text-decoration: none; font-size: 0.95rem;
+            transition: 0.2s ease;
         }
-        .btn-secondary:hover { background-color: var(--epic-blue); }
+        .btn-secondary:hover { border-color: var(--epic-blue); background-color: #1f1f25; }
 
-        /* --- Section Common --- */
-        .store-section { padding: 80px 5%; max-width: 1400px; margin: 0 auto; border-bottom: 1px solid #1a1a1a; }
-        .section-header { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; margin-bottom: 40px; }
-        .section-title { font-size: 2rem; font-weight: 900; border-right: 4px solid var(--epic-blue); padding-right: 15px; }
-        .section-link { color: var(--epic-blue); text-decoration: none; font-weight: 700; font-size: 0.95rem; }
-        .section-link:hover { text-decoration: underline; }
+        /* --- Section Layout --- */
+        .store-section { padding: 72px 5%; max-width: 1320px; margin: 0 auto; border-bottom: 1px solid #1e1e22; }
+        .section-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+        .section-title { font-size: 1.75rem; font-weight: 900; border-right: 4px solid var(--epic-blue); padding-right: 14px; }
+        .section-subtitle { color: var(--epic-text-muted); font-size: 0.92rem; margin-top: 6px; }
 
         /* --- Projects Grid --- */
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; margin-bottom: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
 
-        .epic-card { background-color: var(--epic-card); border-radius: 12px; text-decoration: none; color: inherit; transition: 0.3s; overflow: hidden; border: 1px solid transparent; display: flex; flex-direction: column; }
-        .epic-card:hover { transform: translateY(-5px); border-color: var(--epic-blue); box-shadow: 0 10px 20px rgba(0, 120, 242, 0.15); }
+        .epic-card {
+            background-color: var(--epic-card); border-radius: 10px;
+            text-decoration: none; color: inherit; transition: 0.25s;
+            overflow: hidden; border: 1px solid var(--epic-border);
+            display: flex; flex-direction: column;
+        }
+        .epic-card:hover { transform: translateY(-4px); border-color: var(--epic-blue); }
 
         .image-container { width: 100%; aspect-ratio: 16/9; background-color: #111; overflow: hidden; }
-        .image-container img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
-        .epic-card:hover .image-container img { transform: scale(1.05); }
+        .image-container img { width: 100%; height: 100%; object-fit: cover; transition: 0.4s; }
+        .epic-card:hover .image-container img { transform: scale(1.04); }
 
-        .card-content { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
-        .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+        .card-content { padding: 18px; display: flex; flex-direction: column; flex-grow: 1; }
+        .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
         .card-tag { font-size: 0.75rem; color: var(--epic-text-muted); }
-        .card-badge { font-size: 0.7rem; background: rgba(0, 120, 242, 0.18); color: #66b3ff; padding: 3px 9px; border-radius: 999px; font-weight: 700; }
-        .card-title { font-size: 1.3rem; font-weight: 900; margin-bottom: 10px; }
-        .card-desc { font-size: 0.9rem; color: var(--epic-text-muted); margin-bottom: 20px; flex-grow: 1; }
-        .card-btn { background-color: var(--epic-blue); color: white; text-align: center; padding: 10px; border-radius: 4px; font-size: 0.9rem; font-weight: 700; transition: 0.3s; }
-        .epic-card:hover .card-btn { background-color: #0066d1; }
+        .card-badge { font-size: 0.7rem; background: rgba(0, 120, 242, 0.16); color: #6ab3ff; padding: 2px 9px; border-radius: 999px; font-weight: 700; }
+        .card-title { font-size: 1.2rem; font-weight: 900; margin-bottom: 8px; }
+        .card-desc { font-size: 0.88rem; color: var(--epic-text-muted); margin-bottom: 18px; flex-grow: 1; }
+        .card-btn { background-color: var(--epic-blue); color: white; text-align: center; padding: 9px; border-radius: 6px; font-size: 0.88rem; font-weight: 700; transition: 0.2s; }
+        .epic-card:hover .card-btn { background-color: var(--epic-blue-hover); }
 
-        /* --- Tools Banner --- */
-        .tools-banner {
-            background: linear-gradient(135deg, rgba(0, 120, 242, 0.18), rgba(24, 24, 28, 0.96));
+        /* --- Unified Tools Hub Grid --- */
+        .hub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .hub-card {
+            background-color: var(--epic-surface);
             border: 1px solid var(--epic-border);
-            border-radius: 14px;
-            padding: 32px;
+            border-radius: 10px;
+            padding: 20px;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: 0.2s ease;
+        }
+        .hub-card:hover {
+            border-color: var(--epic-blue);
+            background-color: #1f1f25;
+            transform: translateY(-2px);
+        }
+        .hub-card-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 24px;
+            gap: 10px;
+        }
+        .hub-card h3 { font-size: 1.05rem; font-weight: 900; color: var(--epic-white); }
+        .hub-arrow { color: var(--epic-blue); font-weight: 900; font-size: 1rem; transition: 0.2s; }
+        .hub-card:hover .hub-arrow { transform: translateX(-4px); }
+        .hub-card p { font-size: 0.84rem; color: var(--epic-text-muted); line-height: 1.5; }
+        .hub-card.featured { border-color: rgba(0, 120, 242, 0.45); background: linear-gradient(135deg, rgba(0,120,242,0.1), var(--epic-surface)); }
+
+        /* --- Compact Donate Bar --- */
+        .donate-bar {
+            margin-top: 28px;
+            background-color: var(--epic-surface);
+            border: 1px solid var(--epic-border);
+            border-radius: 10px;
+            padding: 18px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
             flex-wrap: wrap;
         }
-        .tools-banner-copy { max-width: 760px; }
-        .tools-banner-copy h3 { font-size: 1.5rem; font-weight: 900; margin-bottom: 8px; }
-        .tools-banner-copy p { color: var(--epic-text-muted); font-size: 0.95rem; margin-bottom: 14px; }
-        .tools-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-        .tools-pills a {
-            background-color: #18181c;
-            border: 1px solid var(--epic-border);
-            color: #e6e6e6;
-            font-size: 0.8rem;
-            padding: 5px 12px;
-            border-radius: 999px;
+        .donate-bar-copy h4 { font-size: 1rem; font-weight: 900; margin-bottom: 2px; }
+        .donate-bar-copy p { font-size: 0.85rem; color: var(--epic-text-muted); }
+        .btn-donate {
+            background-color: transparent;
+            color: var(--epic-white);
+            border: 1px solid var(--epic-blue);
+            padding: 9px 22px;
+            border-radius: 6px;
             text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
             transition: 0.2s;
+            white-space: nowrap;
         }
-        .tools-pills a:hover { border-color: var(--epic-blue); color: var(--epic-white); }
+        .btn-donate:hover { background-color: var(--epic-blue); }
 
-        /* --- Text Content Sections --- */
-        .text-content { max-width: 900px; color: var(--epic-text-muted); font-size: 1.1rem; line-height: 1.8; }
+        /* --- Text Content --- */
+        .text-content { max-width: 860px; color: var(--epic-text-muted); font-size: 1rem; line-height: 1.85; }
         .text-content a { color: var(--epic-blue); text-decoration: none; }
         .text-content a:hover { text-decoration: underline; }
 
         /* --- Footer --- */
-        footer { background-color: #18181c; padding: 80px 5% 40px; border-top: 1px solid var(--epic-border); }
-        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 60px; }
-        .footer-col h4 { color: var(--epic-text-muted); font-size: 0.8rem; text-transform: uppercase; margin-bottom: 20px; }
+        footer { background-color: var(--epic-surface); padding: 64px 5% 36px; border-top: 1px solid var(--epic-border); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 32px; margin-bottom: 48px; max-width: 1320px; margin-inline: auto; }
+        .footer-col h4 { color: var(--epic-text-muted); font-size: 0.8rem; margin-bottom: 14px; font-weight: 700; }
         .footer-col ul { list-style: none; }
-        .footer-col ul li { margin-bottom: 10px; }
-        .footer-col ul li a { color: var(--epic-white); text-decoration: none; font-size: 0.9rem; transition: 0.2s; }
+        .footer-col ul li { margin-bottom: 9px; }
+        .footer-col ul li a { color: var(--epic-white); text-decoration: none; font-size: 0.88rem; transition: 0.2s; }
         .footer-col ul li a:hover { color: var(--epic-blue); }
 
-        .footer-bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--epic-border); padding-top: 30px; flex-wrap: wrap; gap: 20px; }
-        .copy { color: var(--epic-text-muted); font-size: 0.75rem; max-width: 600px; }
+        .footer-bottom {
+            max-width: 1320px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            border-top: 1px solid var(--epic-border); padding-top: 24px; flex-wrap: wrap; gap: 16px;
+        }
+        .copy { color: var(--epic-text-muted); font-size: 0.78rem; }
 
-        .footer-logo { display: flex; align-items: center; gap: 10px; opacity: 0.4; transition: 0.3s; }
-        .footer-logo:hover { opacity: 0.8; }
-        .footer-logo img { width: 40px; height: 40px; border-radius: 50%; filter: grayscale(100%); }
-        .footer-logo .brand-text { font-size: 1.3rem; }
+        .footer-logo { display: flex; align-items: center; gap: 10px; opacity: 0.5; transition: 0.2s; }
+        .footer-logo:hover { opacity: 0.9; }
+        .footer-logo img { width: 34px; height: 34px; border-radius: 50%; filter: grayscale(100%); }
+        .footer-logo .brand-text { font-size: 1.15rem; }
 
-        @media (max-width: 768px) { nav { display: none; } .hero h1 { font-size: 3rem; } }
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .hero { min-height: 52vh; }
+            .store-section { padding: 52px 5%; }
+        }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="logo">
+        <a href="#" class="logo">
             <img src="https://play-lh.googleusercontent.com/kW-7FC0_z4OBkAe26siunaYc_AlVzlqhl1V5L0tINcC7XceWYgYGrb3YCebLxeKDkJ73=s188-rw" alt="MicroUp Studios Logo">
             <div class="brand-text">MICRO<span>UP</span></div>
-        </div>
+        </a>
         <nav>
             <a href="#projects">إصداراتنا</a>
-            <a href="tools.html">أدوات الصور</a>
-            <a href="text-tools.html">أدوات النصوص</a>
+            <a href="#hub">مركز الأدوات</a>
             <a href="#about">عن الشركة</a>
-            <a href="#privacy">سياسة الخصوصية</a>
+            <a href="donate.html">ادعمنا</a>
         </nav>
         <a href="#contact" class="btn-cta-nav">تواصل معنا</a>
     </header>
 
     <section class="hero">
         <h1 dir="ltr">BEYOND THE ENGINE</h1>
-        <p>استوديو MicroUp يطور تطبيقات ذكية وألعاباً تتخطى الحدود، مع 18 أداة للصور و10 أدوات للنصوص العربية تعمل محلياً في المتصفح.</p>
+        <p>استوديو MicroUp يطور ألعاباً وتطبيقات أندرويد، مع مركز أدوات مجاني يعمل بالكامل داخل متصفحك بدون رفع بياناتك.</p>
         <div class="hero-actions">
-            <a href="#projects" class="btn-primary">استكشف المشاريع</a>
-            <a href="tools.html" class="btn-secondary">أدوات الصور (18)</a>
-            <a href="text-tools.html" class="btn-secondary">استوديو النصوص (10)</a>
+            <a href="#hub" class="btn-primary">تصفح مركز الأدوات</a>
+            <a href="#projects" class="btn-secondary">إصداراتنا على Google Play</a>
         </div>
     </section>
 
     <main id="projects" class="store-section">
         <div class="section-header">
-            <h2 class="section-title">إصداراتنا الأخيرة</h2>
+            <div>
+                <h2 class="section-title">إصداراتنا الأخيرة</h2>
+                <p class="section-subtitle">ألعاب وتطبيقات متوفرة الآن على متجر Google Play.</p>
+            </div>
         </div>
         <div class="grid">
-            <a href="https://play.google.com/store/apps/details?id=com.microup.microcrush" target="_blank" class="epic-card">
+            <a href="https://play.google.com/store/apps/details?id=com.microup.microcrush" target="_blank" rel="noopener" class="epic-card">
                 <div class="image-container">
                     <img src="https://play-lh.googleusercontent.com/jIynRHLaOB7sw5qCkpyPBLlOULraaupD8R3uKPxLFizvAdkl6VQ6T644w9L6EgDt1ckUwLHzvTlYZEkIFhoP2Q=w480-h960-rw" alt="Micro Crush Game">
                 </div>
@@ -214,7 +264,7 @@
                 </div>
             </a>
 
-            <a href="https://play.google.com/store/apps/details?id=com.aianimewallpaper4k.app" target="_blank" class="epic-card">
+            <a href="https://play.google.com/store/apps/details?id=com.aianimewallpaper4k.app" target="_blank" rel="noopener" class="epic-card">
                 <div class="image-container">
                     <img src="https://play-lh.googleusercontent.com/aWDdHvapliNkHSn4I10mn3WHqOwIp-wtdke-LVqAIgtfMlQ3Rgj-d7ehouiivjvkH18=w480-h960-rw" alt="AI Anime Wallpapers">
                 </div>
@@ -229,7 +279,7 @@
                 </div>
             </a>
 
-            <a href="https://play.google.com/store/apps/details?id=com.aiwallpaper4k.app1259788270421" target="_blank" class="epic-card">
+            <a href="https://play.google.com/store/apps/details?id=com.aiwallpaper4k.app1259788270421" target="_blank" rel="noopener" class="epic-card">
                 <div class="image-container">
                     <img src="https://play-lh.googleusercontent.com/UeMSz4qMsAQRRmNKEdeA2WgHqjMdtZ7a_gpmlVD3M4l9lxUQkqA1z67vnX68rcKpnOY=w480-h960-rw" alt="AI Wallpaper 4K">
                 </div>
@@ -246,90 +296,112 @@
         </div>
     </main>
 
-    <section id="tools" class="store-section">
+    <section id="hub" class="store-section">
         <div class="section-header">
-            <h2 class="section-title">أدوات مجانية للصور والخلفيات</h2>
-            <a href="tools.html" class="section-link">فتح الصفحة الكاملة ←</a>
-        </div>
-        <div class="tools-banner">
-            <div class="tools-banner-copy">
-                <h3>18 أداة متصفح بدون تثبيت أو رفع صور لخادم</h3>
-                <p>معالجة فورية ومحلية بالكامل على جهازك مع فلاتر وروابط مباشرة لكل أداة؛ صُممت لتكمل تجربة الخلفيات وتسهّل التعديل والتحويل.</p>
-                <div class="tools-pills">
-                    <a href="tools.html#name">خلفية باسمك</a>
-                    <a href="tools.html#crop-mobile">قص على مقاس الموبايل</a>
-                    <a href="tools.html#gradient">خلفيات متدرجة</a>
-                    <a href="tools.html#palette">استخراج الألوان</a>
-                    <a href="tools.html#compress">ضغط الصور</a>
-                    <a href="tools.html#convert">تغيير الصيغة</a>
-                    <a href="tools.html#filters">فلاتر وتأثيرات</a>
-                    <a href="tools.html#blur">تمويه الصورة</a>
-                    <a href="tools.html#lockscreen">معاينة شاشة القفل</a>
-                    <a href="tools.html#avatar">صورة بروفایل دائرية</a>
-                    <a href="tools.html#resize">تغيير أبعاد الصورة</a>
-                    <a href="tools.html#free-crop">قص حر</a>
-                    <a href="tools.html#rotate">تدوير وقلب</a>
-                    <a href="tools.html#qr">صانع رمز QR</a>
-                    <a href="tools.html#text">إضافة نص</a>
-                    <a href="tools.html#collage">كولاج</a>
-                    <a href="tools.html#watermark">علامة مائية</a>
-                    <a href="tools.html#pdf">صور إلى PDF</a>
-                </div>
+            <div>
+                <h2 class="section-title">مركز الأدوات المجانية</h2>
+                <p class="section-subtitle">كل الأقسام في مكان واحد — معالجة سريعة ومحلية بالكامل داخل متصفحك.</p>
             </div>
-            <a href="tools.html" class="btn-primary">الدخول إلى أدوات الصور</a>
         </div>
-    </section>
 
-    <section id="text-tools" class="store-section">
-        <div class="section-header">
-            <h2 class="section-title">استوديو النصوص العربية</h2>
-            <a href="text-tools.html" class="section-link">فتح الاستوديو الكامل ←</a>
-        </div>
-        <div class="tools-banner">
-            <div class="tools-banner-copy">
-                <h3>10 أدوات أساسية للتحرير والمقارنة والتنسيق داخل المتصفح</h3>
-                <p>نصوصك لا تُرفع إلى أي خادم؛ واجهة استوديو سريعة لتنظيف النصوص، تصحيح الكيبورد، التفقيط، القراءة الصوتية، والزخرفة المتحركة.</p>
-                <div class="tools-pills">
-                    <a href="text-tools.html#count">عداد الكلمات</a>
-                    <a href="text-tools.html#clean">تنظيف النص</a>
-                    <a href="text-tools.html#diacritics">إزالة التشكيل</a>
-                    <a href="text-tools.html#diff">مقارنة نصين</a>
-                    <a href="text-tools.html#keyboard">كتبت بلغة غلط؟</a>
-                    <a href="text-tools.html#spell">تفقيط الأرقام</a>
-                    <a href="text-tools.html#numbers">تحويل الأرقام</a>
-                    <a href="text-tools.html#speak">النص إلى صوت</a>
-                    <a href="text-tools.html#decorate">زخرفة الأسماء</a>
-                    <a href="text-tools.html#password">كلمة مرور قوية</a>
+        <div class="hub-grid">
+            <a href="tools%20(1).html" class="hub-card featured">
+                <div class="hub-card-top">
+                    <h3>أدوات الصور والخلفيات</h3>
+                    <span class="hub-arrow">←</span>
                 </div>
+                <p>ضغط، قص، تغيير صيغة، كولاج، علامة مائية، QR، وتحويل إلى PDF.</p>
+            </a>
+
+            <a href="text-tools%20(1).html" class="hub-card featured">
+                <div class="hub-card-top">
+                    <h3>استوديو النصوص العربية</h3>
+                    <span class="hub-arrow">←</span>
+                </div>
+                <p>تنظيف النص، إزالة التشكيل، تفقيط الأرقام، مقارنة نصين، وزخرفة.</p>
+            </a>
+
+            <a href="dev-tools.html" class="hub-card">
+                <div class="hub-card-top">
+                    <h3>أدوات المطورين</h3>
+                    <span class="hub-arrow">←</span>
+                </div>
+                <p>أدوات مساعدة سريعة للمبرمجين وتنظيم الأكواد والبيانات.</p>
+            </a>
+
+            <a href="calculators.html" class="hub-card">
+                <div class="hub-card-top">
+                    <h3>الحاسبات</h3>
+                    <span class="hub-arrow">←</span>
+                </div>
+                <p>حسابات يومية وعملية دقيقة بواجهة بسيطة وسريعة.</p>
+            </a>
+
+            <a href="converters.html" class="hub-card">
+                <div class="hub-card-top">
+                    <h3>المحولات</h3>
+                    <span class="hub-arrow">←</span>
+                </div>
+                <p>تحويل الوحدات والقيم المختلفة بسرعة وبدون تعقيد.</p>
+            </a>
+
+            <a href="time-tools.html" class="hub-card">
+                <div class="hub-card-top">
+                    <h3>أدوات الوقت</h3>
+                    <span class="hub-arrow">←</span>
+                </div>
+                <p>تنظيم الوقت والمؤقتات وحساب الفروقات والتواريخ.</p>
+            </a>
+
+            <a href="business.html" class="hub-card">
+                <div class="hub-card-top">
+                    <h3>أدوات الأعمال</h3>
+                    <span class="hub-arrow">←</span>
+                </div>
+                <p>أدوات عملية للمشاريع الصغيرة والحسابات والإدارة اليومية.</p>
+            </a>
+
+            <a href="study.html" class="hub-card">
+                <div class="hub-card-top">
+                    <h3>أدوات الدراسة</h3>
+                    <span class="hub-arrow">←</span>
+                </div>
+                <p>أدوات مساعدة للطلاب في التنظيم والمذاكرة اليومية.</p>
+            </a>
+
+            <a href="games.html" class="hub-card">
+                <div class="hub-card-top">
+                    <h3>ألعاب سريعة</h3>
+                    <span class="hub-arrow">←</span>
+                </div>
+                <p>ألعاب خفيفة تعمل مباشرة في المتصفح لكسر الروتين.</p>
+            </a>
+        </div>
+
+        <div class="donate-bar">
+            <div class="donate-bar-copy">
+                <h4>ادعم استمرار MicroUp Studios</h4>
+                <p>كل الأدوات مجانية وبدون إعلانات مزعجة — دعمك البسيط يساعدنا في تطوير المزيد.</p>
             </div>
-            <a href="text-tools.html" class="btn-primary">الدخول إلى استوديو النصوص</a>
+            <a href="donate.html" class="btn-donate">صفحة الدعم ←</a>
         </div>
     </section>
 
     <section id="about" class="store-section">
-        <h2 class="section-title">عن MicroUp Studios</h2>
+        <h2 class="section-title" style="margin-bottom: 20px;">عن MicroUp Studios</h2>
         <div class="text-content">
             <p>
-                <strong>MicroUp Studios</strong> هو استوديو مستقل لتطوير الألعاب والتطبيقات الذكية، انطلق بشغف كبير من قلب <strong>غزة، فلسطين</strong>.
-                تأسس الاستوديو على يد مهندس متخصص في الحوسبة المتنقلة وتطبيقات الأجهزة الذكية، برؤية تهدف إلى دمج الفن البرمجي مع أحدث التقنيات مثل محركات الألعاب والذكاء الاصطناعي.
-            </p>
-            <p style="margin-top: 15px;">
-                نحن لا نكتب أكواداً برمجية فقط، بل نصنع تجارب تفاعلية ممتعة (ألعاب الألغاز والآركيد) وتطبيقات مفيدة تضيف قيمة فنية وتقنية لمستخدمي الهواتف الذكية حول العالم.
+                <strong>MicroUp Studios</strong> هو استوديو مستقل لتطوير الألعاب والتطبيقات الذكية، انطلق بشغف من قلب <strong>غزة، فلسطين</strong>.
+                تأسس الاستوديو على يد مهندس متخصص في الحوسبة المتنقلة وتطبيقات الأجهزة الذكية، برؤية تجمع بين جودة البرمجة وبساطة التجربة.
             </p>
         </div>
     </section>
 
     <section id="privacy" class="store-section">
-        <h2 class="section-title">سياسات الخصوصية لألعابنا</h2>
+        <h2 class="section-title" style="margin-bottom: 20px;">سياسات الخصوصية</h2>
         <div class="text-content">
             <p>
-                نحن في MicroUp Studios نأخذ خصوصية مستخدمينا على محمل الجد. كل تطبيق ولعبة نصدرها تمتلك سياسة خصوصية شفافة توضح كيفية تعاملنا مع البيانات لضمان تجربة آمنة تماماً.
-            </p>
-            <p style="margin-top: 15px;">
-                يتم إرفاق رابط سياسة الخصوصية الخاص بكل منتج من منتجاتنا مباشرة داخل صفحته الرسمية على متجر Google Play. يمكنك مراجعتها هناك قبل التحميل.
-            </p>
-            <p style="margin-top: 20px; font-size: 0.95rem;">
-                إذا كان لديك أي استفسار حول سياساتنا أو طريقة تعاملنا مع البيانات، لا تتردد في مراسلتنا عبر بريد الدعم الفني.
+                جميع الأدوات على الموقع تعمل محلياً داخل متصفحك ولا يتم رفع ملفاتك أو نصوصك إلى أي خادم. بالنسبة لتطبيقاتنا وألعابنا على Google Play، تجد سياسة الخصوصية الخاصة بكل منتج داخل صفحته الرسمية في المتجر.
             </p>
         </div>
     </section>
@@ -337,66 +409,43 @@
     <footer id="contact">
         <div class="footer-grid">
             <div class="footer-col">
-                <h4>روابط سريعة</h4>
+                <h4>الأقسام الرئيسية</h4>
                 <ul>
-                    <li><a href="tools.html">أدوات الصور (18)</a></li>
-                    <li><a href="text-tools.html">استوديو النصوص (10)</a></li>
-                    <li><a href="https://play.google.com/store/apps/dev?id=8729086594223024187" target="_blank">صفحة المطور (Google Play)</a></li>
-                    <li><a href="#about">عن الشركة</a></li>
-                    <li><a href="#privacy">سياسة الخصوصية</a></li>
+                    <li><a href="tools%20(1).html">أدوات الصور والخلفيات</a></li>
+                    <li><a href="text-tools%20(1).html">استوديو النصوص العربية</a></li>
+                    <li><a href="dev-tools.html">أدوات المطورين</a></li>
+                    <li><a href="calculators.html">الحاسبات</a></li>
+                    <li><a href="converters.html">المحولات</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>أقسام إضافية</h4>
+                <ul>
+                    <li><a href="time-tools.html">أدوات الوقت</a></li>
+                    <li><a href="business.html">أدوات الأعمال</a></li>
+                    <li><a href="study.html">أدوات الدراسة</a></li>
+                    <li><a href="games.html">ألعاب سريعة</a></li>
+                    <li><a href="donate.html">ادعم الاستوديو</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <h4>تواصل معنا</h4>
                 <ul>
+                    <li><a href="https://play.google.com/store/apps/dev?id=8729086594223024187" target="_blank" rel="noopener">صفحة المطور (Google Play)</a></li>
                     <li><a href="mailto:support@microupstudios.com">support@microupstudios.com</a></li>
-                    <li><a href="https://www.instagram.com/microup_inc/" target="_blank">Instagram: @microup_inc</a></li>
+                    <li><a href="https://www.instagram.com/microup_inc/" target="_blank" rel="noopener">Instagram: @microup_inc</a></li>
                 </ul>
             </div>
         </div>
 
         <div class="footer-bottom">
-            <p class="copy">
-                © 2026 MicroUp Studios, Inc. جميع الحقوق محفوظة. <br>
-                صُنع في غزة، فلسطين.
-            </p>
+            <p class="copy">© 2026 MicroUp Studios. جميع الحقوق محفوظة — صُنع في غزة، فلسطين.</p>
             <div class="footer-logo">
-                <img src="https://play-lh.googleusercontent.com/kW-7FC0_z4OBkAe26siunaYc_AlVzlqhl1V5L0tINcC7XceWYgYGrb3YCebLxeKDkJ73=s188-rw" alt="MicroUp Logo Muted">
+                <img src="https://play-lh.googleusercontent.com/kW-7FC0_z4OBkAe26siunaYc_AlVzlqhl1V5L0tINcC7XceWYgYGrb3YCebLxeKDkJ73=s188-rw" alt="MicroUp Logo">
                 <div class="brand-text">MICRO<span>UP</span></div>
             </div>
         </div>
     </footer>
 
-    <!-- تأثير تساقط الثلج -->
-    <script>
-(() => {
-  const c = document.createElement('canvas');
-  c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:900';
-  document.body.appendChild(c);
-  const x = c.getContext('2d');
-  let w, h, flakes = [];
-  const init = () => {
-    w = c.width = innerWidth;
-    h = c.height = innerHeight;
-    flakes = Array.from({length: w < 600 ? 35 : 80}, () => ({
-      x: Math.random() * w, y: Math.random() * h,
-      r: 1.5 + Math.random() * 2.5, s: 0.8 + Math.random() * 1.5, o: 0.4 + Math.random() * 0.5
-    }));
-  };
-  init();
-  addEventListener('resize', init);
-  (function loop() {
-    x.clearRect(0, 0, w, h);
-    x.fillStyle = '#fff';
-    for (const f of flakes) {
-      x.globalAlpha = f.o;
-      x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283); x.fill();
-      f.y += f.s; f.x += Math.sin(f.y * 0.01) * 0.4;
-      if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
-    }
-    requestAnimationFrame(loop);
-  })();
-})();
-</script>
 </body>
 </html>
