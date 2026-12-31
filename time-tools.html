@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استوديو الوقت | MicroUp Studios</title>
+<meta name="description" content="استوديو الوقت من MicroUp Studios: أدوات مجانية وسريعة بالعربي.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Inter:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121212;--card:#24242c;--bar:#18181c;--blue:#0078f2;--muted:#b9b9c4;--border:#32323c}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo','Inter',sans-serif}
+body{background:radial-gradient(ellipse at 50% -10%,#10284a,transparent 55%),var(--bg);color:#fff;line-height:1.6;min-height:100vh}
+[hidden]{display:none!important}
+header{background:var(--bar);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 3%}
+.brand{font-family:'Inter',sans-serif;font-weight:900;font-size:1.5rem;direction:ltr;color:#fff;text-decoration:none}
+.brand span,h1 span{color:var(--blue)}
+header nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.9rem;margin-inline-start:18px}
+h1{font-size:1.3rem;font-weight:900}
+.studio{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;max-width:1320px;margin:18px auto;padding:0 2%}
+#side{display:flex;flex-direction:column;gap:8px;align-self:start}
+.item{display:flex;align-items:center;gap:12px;background:var(--bar);border:1px solid var(--border);border-radius:14px;padding:6px;color:#fff;cursor:pointer;text-align:start;transition:.2s}
+.item:hover{border-color:var(--blue);transform:translateX(-4px)}
+.item.on{background:linear-gradient(90deg,#10325c,#1b4a85);border-color:var(--blue)}
+.item svg{width:84px;flex:none;aspect-ratio:200/120;background:#20212b;border-radius:10px}
+.item b{font-size:.95rem}
+#panel{background:var(--bar);border:1px solid var(--border);border-radius:20px;padding:22px;align-self:start;min-width:0}
+.top{display:flex;gap:18px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.top svg{width:170px;aspect-ratio:200/120;background:radial-gradient(circle,#2b3350,#18181f);border-radius:14px}
+.top div{flex:1;min-width:200px}
+.top h2{font-size:1.5rem;font-weight:900}
+.top p{color:var(--muted)}
+input,select,textarea{width:100%;background:var(--card);color:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:1rem}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--blue)}
+textarea{min-height:120px;resize:vertical;unicode-bidi:plaintext}
+input[type=range]{padding:0;accent-color:var(--blue)}
+input[type=color]{height:44px;padding:4px}
+label{display:block;font-size:.85rem;color:var(--muted)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{background:var(--card);color:#fff;border:1px solid var(--border);border-radius:30px;padding:6px 16px;cursor:pointer;font-weight:700;font-size:.85rem}
+.chip.on{background:var(--blue);border-color:var(--blue)}
+.btn{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:8px;padding:9px 20px;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.5}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px;margin-top:12px}
+.card{background:var(--card);color:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 8px;font-size:1.15rem;cursor:pointer;overflow-wrap:anywhere;unicode-bidi:plaintext;animation:up .3s both}
+.card:hover{border-color:var(--blue);background:#1b3150}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--card);border-radius:12px;padding:12px;text-align:center}
+.stat strong{display:block;font-size:1.8rem;color:#6db8ff}
+meter,progress{width:100%;height:10px;accent-color:var(--blue)}
+.diff{margin-top:12px;background:var(--card);border-radius:12px;padding:10px;white-space:pre-wrap;unicode-bidi:plaintext}
+.diff div{padding:2px 8px;border-radius:4px;min-height:1.6em;unicode-bidi:plaintext}
+.add{background:rgba(47,191,113,.22)}.del{background:rgba(229,72,77,.22);text-decoration:line-through}
+canvas{display:block;width:100%;max-width:420px;margin:12px auto;border-radius:16px}
+#info{color:#6db8ff;min-height:1.6em;margin:8px 0;font-size:.9rem}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:.8rem}
+.pulse,.slide,.blink{transform-box:fill-box;transform-origin:center}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+.slide{animation:slide 1.2s ease-in-out infinite}
+.blink{animation:blink 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+@keyframes slide{50%{transform:translateX(-6px)}}
+@keyframes blink{50%{opacity:.2}}
+@keyframes up{from{opacity:0;translate:0 8px}}
+@media(max-width:860px){
+ .studio{grid-template-columns:minmax(0,1fr)}
+ #side{flex-direction:row;overflow-x:auto;padding-bottom:6px}
+ .item{flex:none;width:112px;flex-direction:column;gap:4px;text-align:center}
+ .item:hover{transform:none}
+ .item svg{width:98px}.item b{font-size:.8rem}
+ #panel{padding:14px}.top svg{width:120px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+header nav{display:flex;flex-wrap:wrap;gap:4px 16px}header nav a{margin:0}header nav a.on{color:#6db8ff}
+
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
+.res button{background:var(--card);color:#fff;border:1px solid var(--border);border-radius:12px;padding:12px;cursor:pointer;min-width:0}
+.res button:hover{border-color:var(--blue)}
+.res strong{display:block;font-size:1.35rem;color:#6db8ff;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.big{font-size:clamp(2.6rem,9vw,5rem);font-weight:900;text-align:center;direction:ltr;margin:10px 0;font-variant-numeric:tabular-nums}
+.demo{height:190px;margin:14px auto;max-width:340px;display:flex;align-items:center;justify-content:center;border-radius:16px}
+pre{direction:ltr;text-align:left;background:var(--card);border-radius:10px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px}
+.todo{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:10px;padding:8px 12px;margin-top:8px}
+.todo input{width:20px;height:20px;flex:none}.todo span{flex:1;overflow-wrap:anywhere}.todo.done span{text-decoration:line-through;opacity:.5}
+header nav{display:flex;flex-wrap:wrap;gap:4px 16px}header nav a{margin:0}header nav a.on{color:#6db8ff}
+.status{text-align:center;font-weight:700;color:#6db8ff;min-height:1.6em;margin:8px 0}
+.board{display:grid;gap:8px;max-width:380px;margin:10px auto}
+.cell{aspect-ratio:1;background:var(--card);color:#fff;border:1px solid var(--border);border-radius:12px;font-size:2.2rem;font-weight:900;cursor:pointer}
+.pad{display:grid;grid-template-columns:repeat(3,70px);gap:6px;justify-content:center}
+.react{display:block;width:100%;min-height:220px;margin-top:12px;background:var(--card);color:#fff;border:1px solid var(--border);border-radius:16px;font-size:1.6rem;font-weight:900;cursor:pointer;padding:16px;touch-action:manipulation}
+.support{display:flex;align-items:center;gap:22px;max-width:760px;width:92%;margin:34px auto 10px;padding:22px 26px;border-radius:24px;background:linear-gradient(135deg,#22201c,#17171c 60%);border:1px solid rgba(226,184,87,.35);box-shadow:0 20px 50px rgba(0,0,0,.4)}.support .art{width:104px;height:104px;flex:none}.support strong{display:block;color:#f1d490;font-size:1.15rem;font-weight:900}.support p{color:#cfcfd8;font-size:.92rem;margin:2px 0 14px}.support a{display:inline-block;text-decoration:none;border-radius:40px;padding:8px 22px;font-weight:900;font-size:.9rem;margin-inline-end:8px;border:1px solid #e2b857;color:#f1d490;transition:.2s}.support a.gold{background:linear-gradient(135deg,#fff0c2,#d9ab45);color:#241a00}.support a:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(226,184,87,.25)}.heart{transform-origin:60px 48px;animation:beat 2.8s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.08)}}@media(prefers-reduced-motion:reduce){.heart{animation:none}}@media(max-width:560px){.support{flex-direction:column;text-align:center}.support a{margin:4px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">MICRO<span>UP</span></a><h1>استوديو <span>الوقت</span></h1><nav><a href="/">الرئيسية</a><a href="tools.html">الصور</a><a href="text-tools.html">النصوص</a><a href="calculators.html">الحاسبات</a><a href="converters.html">المحولات</a><a href="dev-tools.html">المطورين</a><a href="time-tools.html" class="on">الوقت</a><a href="games.html">الألعاب</a><a href="study.html">الطلاب</a><a href="business.html">المشاريع</a><a href="donate.html">ادعم الاستوديو</a></nav></header>
+<div class="studio">
+  <nav id="side" aria-label="الأدوات"></nav>
+  <main id="panel">
+    <div class="top"><span id="pic"></span><div><h2 id="title"></h2><p id="desc"></p></div><button class="btn ghost" id="share">مشاركة الأداة</button></div>
+    <div id="work"></div>
+    <div id="info" role="status"></div>
+  </main>
+</div>
+<aside class="support"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c2"/><stop offset=".5" stop-color="#e2b857"/><stop offset="1" stop-color="#a87a24"/></linearGradient></defs><circle cx="60" cy="60" r="57" fill="#17171c" stroke="#e2b857" stroke-opacity=".35"/><path class="heart" d="M60 66C40 53 34 43 38 33c4-9 16-10 22-1 6-9 18-8 22 1 4 10-2 20-22 33z" fill="url(#gold)"/><g fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 82h12c8 0 13 6 22 6h12a5 5 0 0 0 0-10H56"/><path d="M22 97h14c12 4 22 6 32 3l28-15c5-4 0-11-6-9L72 83"/></g></svg><div><strong>ادعم الاستوديو</strong><p>إذا أعجبتك الأدوات وتريد دعمنا، بإمكانك دعم الاستوديو من خلال USDT أو التواصل معنا.</p><a class="gold" href="donate.html">الدعم عبر USDT</a><a href="mailto:support@microupstudios.com">تواصل معنا</a></div></aside>
+<footer>© 2026 MicroUp Studios، غزة، فلسطين.</footer>
+<script>
+const PAGE='time-tools.html';
+
+const $=id=>document.getElementById(id);
+function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+const R=(x,y,w,h,f,r=8,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`;
+const C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+const P=(d,c,w=5,f='none')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const X=(x,y,t,z,f='#fff')=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="900" fill="${f}" text-anchor="middle" direction="${/[\u0600-\u06FF]/.test(t)?'rtl':'ltr'}">${t}</text>`;
+const M=s=>`<g class="pulse">${s}</g>`, S=s=>`<g class="slide">${s}</g>`, K=s=>`<g class="blink">${s}</g>`;
+const B='#0078f2',L='#6db8ff',W='#f4f1ea',D='#3a3a46',G='#2fbf71',E='#ef476f',Y='#ffd166',V='#7b5cff';
+const two=(a,b,c=B)=>R(116,32,70,56,W,12)+X(151,67,a,a.length>4?14:20,'#222')+R(14,32,70,56,c,12)+X(49,67,b,b.length>4?14:20)+S(P('M108 60H92m7 -7l-7 7l7 7',L,4));
+
+let toastTimer;
+const note=t=>{$('info').textContent=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('info').textContent='',4000)};
+async function copy(t){try{await navigator.clipboard.writeText(t);note('تم النسخ ✓')}catch(e){note('حدّد النص وانسخه يدوياً')}}
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:d}):'—';
+const fine=n=>!Number.isFinite(n)?'—':n!==0&&(Math.abs(n)<1e-6||Math.abs(n)>=1e15)?n.toExponential(4):fmt(n,6);
+const num=v=>{const s=String(v).replace(/[٠-٩]/g,d=>d.charCodeAt(0)&15).replace(/٫/g,'.').replace(/[,،٬\s]/g,'');return s===''?NaN:Number(s)};
+const field=(label,input)=>el('label',{},label,input);
+const chips=(list,pick)=>{const box=el('div',{className:'chips'});list.forEach(([v,n],i)=>{const b=el('button',{className:'chip'+(i?'':' on')},n);b.onclick=()=>{[...box.children].forEach(c=>c.classList.toggle('on',c===b));pick(v)};box.append(b)});return box};
+const btns=(...list)=>el('div',{className:'chips'},...list.map(([n,fn,g])=>el('button',{className:'btn'+(g?' ghost':''),onclick:fn},n)));
+
+// نموذج: حقول ← نتائج فورية. الحقل: [المعرف, الاسم, القيمة, النوع أو قائمة الخيارات]
+function form(w,fields,calc){
+  const inputs={},row=el('div',{className:'row'}),res=el('div',{className:'res'});
+  for(const[id,label,value,type='number']of fields){
+    let e;
+    if(Array.isArray(type)){e=el('select');type.forEach(([v,n])=>e.add(new Option(n,v)));e.value=value}
+    else if(type==='area')e=el('textarea',{value});
+    else e=el('input',{type:type==='number'?'text':type,value,inputMode:type==='number'?'decimal':'text'});
+    inputs[id]=e;e.oninput=run;const f=field(label,e);if(type==='area')w.append(f);else row.append(f);
+  }
+  function run(){
+    const v={};for(const k in inputs)v[k]=inputs[k].value;
+    let out;try{out=calc(v)}catch(e){out=null}
+    res.textContent='';
+    if(!out||typeof out==='string'){res.append(el('p',{},out||'تأكد من القيم المدخلة'));return}
+    for(const[k,val]of out)res.append(el('button',{title:'اضغط للنسخ',onclick:()=>copy(val)},el('strong',{},val),k));
+  }
+  w.append(row,res);run();return{inputs,run};
+}
+const need=(...n)=>n.every(x=>Number.isFinite(x)&&x>=0);
+
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let audio;
+const unlock=()=>{try{audio=audio||new AudioContext();audio.resume()}catch(e){}};
+function beep(){if(!audio)return;for(let i=0;i<3;i++){const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.35;o.frequency.value=880;g.gain.value=.2;o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.2)}}
+const clock=(ms,cs)=>{const s=cs?Math.floor(ms/1000):Math.ceil(ms/1000),h=Math.floor(s/3600),p=n=>String(n).padStart(2,'0');return(h?h+':':'')+p(Math.floor(s/60)%60)+':'+p(s%60)+(cs?'.'+p(Math.floor(ms/10)%100):'')};
+const pickRandom=n=>Math.floor(Math.random()*n);
+function countdown(w,getMs,onDone,label){
+  const face=el('div',{className:'big'});let end=0,left=getMs();
+  const show=()=>face.textContent=clock(left);
+  every(()=>{if(!end)return;left=Math.max(0,end-Date.now());show();if(!left){end=0;beep();note('انتهى الوقت ⏰');onDone?.()}},200);
+  const api={reset(){end=0;left=getMs();show()},start(){unlock();if(end)return;if(!left)left=getMs();if(left>0)end=Date.now()+left},pause(){if(end){left=Math.max(0,end-Date.now());end=0;show()}}};
+  w.append(face,btns(['ابدأ',api.start],['إيقاف مؤقت',api.pause,1],['من جديد',api.reset,1]));show();return api;
+}
+const lines=t=>t.split('\n').map(x=>x.trim()).filter(Boolean);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=pickRandom(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const tools=[
+{id:'stopwatch',name:'ساعة إيقاف',desc:'مع تسجيل الأشواط.',art:C(100,66,40,W)+R(92,12,16,14,B,3)+S(P('M100 66V38',E,6))+C(100,66,6,'#222'),build:w=>{const face=el('div',{className:'big'},'00:00.00'),laps=el('pre');laps.hidden=true;let t0=0,acc=0,n=0;const now=()=>acc+(t0?Date.now()-t0:0);every(()=>t0&&(face.textContent=clock(now(),1)),43);
+  w.append(face,btns(['ابدأ',()=>{t0=t0||Date.now()}],['إيقاف',()=>{acc=now();t0=0;face.textContent=clock(acc,1)},1],['شوط',()=>{if(!now())return;laps.hidden=false;laps.textContent=`#${++n}  ${clock(now(),1)}\n`+laps.textContent},1],['تصفير',()=>{t0=acc=n=0;face.textContent='00:00.00';laps.textContent='';laps.hidden=true},1]),laps)}},
+{id:'timer',name:'مؤقت تنازلي',desc:'حدد المدة وبيرن لما تخلص.',art:P('M70 18h60M70 102h60M76 18q0 30 24 42q24 -12 24 -42M76 102q0 -30 24 -42q24 12 24 42',W,5)+K(P('M86 96q14 -20 28 0z',Y,3,Y)),build:w=>{const m=el('input',{value:'5',inputMode:'numeric'}),s=el('input',{value:'0',inputMode:'numeric'});w.append(el('div',{className:'row'},field('دقائق',m),field('ثواني',s)));const c=countdown(w,()=>Math.min(359999,(Math.max(0,+m.value||0)*60+Math.max(0,+s.value||0)))*1000);m.oninput=s.oninput=c.reset}},
+{id:'pomodoro',name:'بومودورو',desc:'25 دقيقة تركيز و5 راحة.',art:M(C(100,68,38,'#e5484d')+P('M100 30q-4 -14 10 -18M100 32l-20 -8M100 32l20 -6',G,5))+X(100,76,'25:00',17),build:w=>{let mins=25;const info=el('p',{style:'text-align:center'});let done=0,c;const tabs=chips([['25','تركيز 25'],['5','راحة 5'],['15','راحة طويلة 15']],v=>{mins=+v;c.reset()});w.append(tabs,info);c=countdown(w,()=>mins*60000,()=>{if(mins===25)info.textContent=`أنجزت ${++done} جلسة تركيز`})}},
+{id:'wheel',name:'القرعة العشوائية',desc:'اكتب الأسماء وخلي الحظ يختار.',art:['M100 60V16A44 44 0 0 1 144 60Z','M100 60H144A44 44 0 0 1 100 104Z','M100 60V104A44 44 0 0 1 56 60Z','M100 60H56A44 44 0 0 1 100 16Z'].map((d,i)=>P(d,[B,Y,E,G][i],1,[B,Y,E,G][i])).join('')+C(100,60,9,W)+K(P('M156 60l18 -10v20z',W,2,W)),build:w=>{const t=el('textarea',{value:'أحمد\nسارة\nمحمد\nليلى'}),face=el('div',{className:'big',dir:'auto'},'؟');let busy=false;
+  w.append(field('اسم في كل سطر',t),face,btns(['اختر',()=>{const a=lines(t.value);if(busy)return;if(!a.length){note('اكتب اسماً واحداً على الأقل');return}busy=true;let n=0;const i=setInterval(()=>{face.textContent=a[pickRandom(a.length)];if(++n>18){clearInterval(i);busy=false}},80);cleanup.push(()=>clearInterval(i))}]))}},
+{id:'teams',name:'تقسيم الفرق',desc:'وزّع الأسماء على فرق بالعدل.',art:[0,1].map(i=>R(i?20:110,20,70,80,i?E:B,12)+[0,1,2].map(j=>C((i?38:128)+j*17,60+(j%2)*14,7,W)).join('')).join('')+K(X(100,66,'⇄',18,Y)),build:w=>{const t=el('textarea',{value:'أحمد\nسارة\nمحمد\nليلى\nعمر\nنور'}),n=el('input',{value:'2',inputMode:'numeric'}),out=el('div',{className:'res'});
+  const go=()=>{const a=shuffle(lines(t.value)),k=Math.floor(+n.value);out.textContent='';if(!(k>=2)||a.length<k){out.append(el('p',{},'عدد الأسماء لازم يكفي لفريقين على الأقل'));return}for(let i=0;i<k;i++){const team=a.filter((_,j)=>j%k===i).join('، ');out.append(el('button',{onclick:()=>copy(team)},el('strong',{},team),'الفريق '+(i+1)))}};w.append(field('اسم في كل سطر',t),field('عدد الفرق',n),btns(['قسّم',go]),out);go()}},
+{id:'dice',name:'نرد وعملة',desc:'ارمِ النرد أو اقلب العملة.',art:M(R(36,30,60,60,W,12)+[[50,44],[66,60],[82,76]].map(p=>C(p[0],p[1],6,'#222')).join(''))+C(142,60,30,Y)+X(142,70,'$',28,'#8a6500'),build:w=>{const face=el('div',{className:'big',dir:'rtl'},'🎲');w.append(face,btns(['ارمِ النرد',()=>face.textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][pickRandom(6)]+' '+'' ],['اقلب العملة',()=>face.textContent=pickRandom(2)?'صورة':'كتابة',1]));
+  const [a]=w.querySelectorAll('button.btn');a.onclick=()=>{const n=pickRandom(6);face.textContent='⚀⚁⚂⚃⚄⚅'[n]+' '+(n+1)}}},
+{id:'todo',name:'قائمة المهام',desc:'بتنحفظ على جهازك.',art:R(50,12,100,96,W,10)+[32,58,84].map((y,i)=>R(122,y-8,16,16,i<2?G:'#ccc',4)+(i<2?P(`M126 ${y}l3 3l6 -7`,'#fff',3):'')+R(64,y-3,48,6,'#bbb',2)).join('')+K(P('M126 84l3 3l6 -7',G,3)),build:w=>{const inp=el('input',{placeholder:'مهمة جديدة...'}),list=el('div');let items=store.get('mu_todo',[]);if(!Array.isArray(items))items=[];
+  const draw=()=>{store.set('mu_todo',items);list.textContent='';items.forEach((it,i)=>{const c=el('input',{type:'checkbox',checked:it.d,onchange:()=>{it.d=c.checked;draw()}});list.append(el('div',{className:'todo'+(it.d?' done':'')},c,el('span',{},it.t),el('button',{className:'chip',onclick:()=>{items.splice(i,1);draw()}},'حذف')))})};
+  const add=()=>{if(inp.value.trim()){items.push({t:inp.value.trim(),d:false});inp.value='';draw()}};inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)add()};w.append(inp,btns(['أضف',add]),list);draw()}},
+{id:'tally',name:'عداد يدوي',desc:'للتسبيح أو عدّ أي شي.',art:R(56,18,88,86,D,22)+R(70,30,60,28,'#111',6)+K(X(100,51,'033',20,G))+M(C(100,80,15,B)),build:w=>{let n=+store.get('mu_tally',0)||0;const face=el('div',{className:'big'},String(n)),set=v=>{n=Math.max(0,v);face.textContent=n;store.set('mu_tally',n)};const b=el('button',{className:'btn',style:'display:block;width:160px;height:160px;border-radius:50%;font-size:3rem;margin:auto',onclick:()=>set(n+1)},'+1');w.append(face,b,btns(['-1',()=>set(n-1),1],['تصفير',()=>set(0),1]))}}
+];
+
+let current=null,cleanup=[];
+const every=(fn,ms)=>{const i=setInterval(fn,ms);cleanup.push(()=>clearInterval(i))};
+const picture=t=>`<svg viewBox="0 0 200 120" aria-hidden="true">${t.art}</svg>`;
+function open(t,scroll){
+  if(current===t)return;cleanup.forEach(f=>f());cleanup=[];current=t;
+  tools.forEach(x=>x.el.classList.toggle('on',x===t));
+  $('pic').innerHTML=picture(t);$('title').textContent=t.name;$('desc').textContent=t.desc;$('info').textContent='';
+  $('work').textContent='';t.build($('work'));
+  try{history.replaceState(null,'','#'+t.id)}catch(e){}
+  if(scroll&&innerWidth<=860)$('panel').scrollIntoView({behavior:'smooth'});
+}
+for(const t of tools){t.el=el('button',{className:'item',innerHTML:picture(t),onclick:()=>open(t,true)});t.el.append(el('b',{},t.name));$('side').append(t.el)}
+$('share').onclick=async()=>{
+  const base=location.protocol.startsWith('http')?location.origin+location.pathname:'https://microupstudios.com/'+PAGE,url=base+'#'+current.id;
+  try{if(navigator.share)await navigator.share({title:current.name+' | MicroUp Studios',url});else await copy(url)}catch(e){if(e.name!=='AbortError')note(url)}
+};
+const fromHash=()=>open(tools.find(t=>t.id===location.hash.slice(1))||current||tools[0]);
+addEventListener('hashchange',fromHash);fromHash();
+
+</script>
+</body>
+</html>

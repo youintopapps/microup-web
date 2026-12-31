@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أدوات المطورين | MicroUp Studios</title>
+<meta name="description" content="أدوات المطورين من MicroUp Studios: أدوات مجانية وسريعة بالعربي.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Inter:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121212;--card:#24242c;--bar:#18181c;--blue:#0078f2;--muted:#b9b9c4;--border:#32323c}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo','Inter',sans-serif}
+body{background:radial-gradient(ellipse at 50% -10%,#10284a,transparent 55%),var(--bg);color:#fff;line-height:1.6;min-height:100vh}
+[hidden]{display:none!important}
+header{background:var(--bar);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 3%}
+.brand{font-family:'Inter',sans-serif;font-weight:900;font-size:1.5rem;direction:ltr;color:#fff;text-decoration:none}
+.brand span,h1 span{color:var(--blue)}
+header nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.9rem;margin-inline-start:18px}
+h1{font-size:1.3rem;font-weight:900}
+.studio{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;max-width:1320px;margin:18px auto;padding:0 2%}
+#side{display:flex;flex-direction:column;gap:8px;align-self:start}
+.item{display:flex;align-items:center;gap:12px;background:var(--bar);border:1px solid var(--border);border-radius:14px;padding:6px;color:#fff;cursor:pointer;text-align:start;transition:.2s}
+.item:hover{border-color:var(--blue);transform:translateX(-4px)}
+.item.on{background:linear-gradient(90deg,#10325c,#1b4a85);border-color:var(--blue)}
+.item svg{width:84px;flex:none;aspect-ratio:200/120;background:#20212b;border-radius:10px}
+.item b{font-size:.95rem}
+#panel{background:var(--bar);border:1px solid var(--border);border-radius:20px;padding:22px;align-self:start;min-width:0}
+.top{display:flex;gap:18px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.top svg{width:170px;aspect-ratio:200/120;background:radial-gradient(circle,#2b3350,#18181f);border-radius:14px}
+.top div{flex:1;min-width:200px}
+.top h2{font-size:1.5rem;font-weight:900}
+.top p{color:var(--muted)}
+input,select,textarea{width:100%;background:var(--card);color:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:1rem}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--blue)}
+textarea{min-height:120px;resize:vertical;unicode-bidi:plaintext}
+input[type=range]{padding:0;accent-color:var(--blue)}
+input[type=color]{height:44px;padding:4px}
+label{display:block;font-size:.85rem;color:var(--muted)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{background:var(--card);color:#fff;border:1px solid var(--border);border-radius:30px;padding:6px 16px;cursor:pointer;font-weight:700;font-size:.85rem}
+.chip.on{background:var(--blue);border-color:var(--blue)}
+.btn{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:8px;padding:9px 20px;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.5}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px;margin-top:12px}
+.card{background:var(--card);color:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 8px;font-size:1.15rem;cursor:pointer;overflow-wrap:anywhere;unicode-bidi:plaintext;animation:up .3s both}
+.card:hover{border-color:var(--blue);background:#1b3150}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--card);border-radius:12px;padding:12px;text-align:center}
+.stat strong{display:block;font-size:1.8rem;color:#6db8ff}
+meter,progress{width:100%;height:10px;accent-color:var(--blue)}
+.diff{margin-top:12px;background:var(--card);border-radius:12px;padding:10px;white-space:pre-wrap;unicode-bidi:plaintext}
+.diff div{padding:2px 8px;border-radius:4px;min-height:1.6em;unicode-bidi:plaintext}
+.add{background:rgba(47,191,113,.22)}.del{background:rgba(229,72,77,.22);text-decoration:line-through}
+canvas{display:block;width:100%;max-width:420px;margin:12px auto;border-radius:16px}
+#info{color:#6db8ff;min-height:1.6em;margin:8px 0;font-size:.9rem}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:.8rem}
+.pulse,.slide,.blink{transform-box:fill-box;transform-origin:center}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+.slide{animation:slide 1.2s ease-in-out infinite}
+.blink{animation:blink 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+@keyframes slide{50%{transform:translateX(-6px)}}
+@keyframes blink{50%{opacity:.2}}
+@keyframes up{from{opacity:0;translate:0 8px}}
+@media(max-width:860px){
+ .studio{grid-template-columns:minmax(0,1fr)}
+ #side{flex-direction:row;overflow-x:auto;padding-bottom:6px}
+ .item{flex:none;width:112px;flex-direction:column;gap:4px;text-align:center}
+ .item:hover{transform:none}
+ .item svg{width:98px}.item b{font-size:.8rem}
+ #panel{padding:14px}.top svg{width:120px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+header nav{display:flex;flex-wrap:wrap;gap:4px 16px}header nav a{margin:0}header nav a.on{color:#6db8ff}
+
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
+.res button{background:var(--card);color:#fff;border:1px solid var(--border);border-radius:12px;padding:12px;cursor:pointer;min-width:0}
+.res button:hover{border-color:var(--blue)}
+.res strong{display:block;font-size:1.35rem;color:#6db8ff;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.big{font-size:clamp(2.6rem,9vw,5rem);font-weight:900;text-align:center;direction:ltr;margin:10px 0;font-variant-numeric:tabular-nums}
+.demo{height:190px;margin:14px auto;max-width:340px;display:flex;align-items:center;justify-content:center;border-radius:16px}
+pre{direction:ltr;text-align:left;background:var(--card);border-radius:10px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px}
+.todo{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:10px;padding:8px 12px;margin-top:8px}
+.todo input{width:20px;height:20px;flex:none}.todo span{flex:1;overflow-wrap:anywhere}.todo.done span{text-decoration:line-through;opacity:.5}
+header nav{display:flex;flex-wrap:wrap;gap:4px 16px}header nav a{margin:0}header nav a.on{color:#6db8ff}
+.status{text-align:center;font-weight:700;color:#6db8ff;min-height:1.6em;margin:8px 0}
+.board{display:grid;gap:8px;max-width:380px;margin:10px auto}
+.cell{aspect-ratio:1;background:var(--card);color:#fff;border:1px solid var(--border);border-radius:12px;font-size:2.2rem;font-weight:900;cursor:pointer}
+.pad{display:grid;grid-template-columns:repeat(3,70px);gap:6px;justify-content:center}
+.react{display:block;width:100%;min-height:220px;margin-top:12px;background:var(--card);color:#fff;border:1px solid var(--border);border-radius:16px;font-size:1.6rem;font-weight:900;cursor:pointer;padding:16px;touch-action:manipulation}
+.support{display:flex;align-items:center;gap:22px;max-width:760px;width:92%;margin:34px auto 10px;padding:22px 26px;border-radius:24px;background:linear-gradient(135deg,#22201c,#17171c 60%);border:1px solid rgba(226,184,87,.35);box-shadow:0 20px 50px rgba(0,0,0,.4)}.support .art{width:104px;height:104px;flex:none}.support strong{display:block;color:#f1d490;font-size:1.15rem;font-weight:900}.support p{color:#cfcfd8;font-size:.92rem;margin:2px 0 14px}.support a{display:inline-block;text-decoration:none;border-radius:40px;padding:8px 22px;font-weight:900;font-size:.9rem;margin-inline-end:8px;border:1px solid #e2b857;color:#f1d490;transition:.2s}.support a.gold{background:linear-gradient(135deg,#fff0c2,#d9ab45);color:#241a00}.support a:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(226,184,87,.25)}.heart{transform-origin:60px 48px;animation:beat 2.8s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.08)}}@media(prefers-reduced-motion:reduce){.heart{animation:none}}@media(max-width:560px){.support{flex-direction:column;text-align:center}.support a{margin:4px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">MICRO<span>UP</span></a><h1>أدوات <span>المطورين</span></h1><nav><a href="/">الرئيسية</a><a href="tools.html">الصور</a><a href="text-tools.html">النصوص</a><a href="calculators.html">الحاسبات</a><a href="converters.html">المحولات</a><a href="dev-tools.html" class="on">المطورين</a><a href="time-tools.html">الوقت</a><a href="games.html">الألعاب</a><a href="study.html">الطلاب</a><a href="business.html">المشاريع</a><a href="donate.html">ادعم الاستوديو</a></nav></header>
+<div class="studio">
+  <nav id="side" aria-label="الأدوات"></nav>
+  <main id="panel">
+    <div class="top"><span id="pic"></span><div><h2 id="title"></h2><p id="desc"></p></div><button class="btn ghost" id="share">مشاركة الأداة</button></div>
+    <div id="work"></div>
+    <div id="info" role="status"></div>
+  </main>
+</div>
+<aside class="support"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c2"/><stop offset=".5" stop-color="#e2b857"/><stop offset="1" stop-color="#a87a24"/></linearGradient></defs><circle cx="60" cy="60" r="57" fill="#17171c" stroke="#e2b857" stroke-opacity=".35"/><path class="heart" d="M60 66C40 53 34 43 38 33c4-9 16-10 22-1 6-9 18-8 22 1 4 10-2 20-22 33z" fill="url(#gold)"/><g fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 82h12c8 0 13 6 22 6h12a5 5 0 0 0 0-10H56"/><path d="M22 97h14c12 4 22 6 32 3l28-15c5-4 0-11-6-9L72 83"/></g></svg><div><strong>ادعم الاستوديو</strong><p>إذا أعجبتك الأدوات وتريد دعمنا، بإمكانك دعم الاستوديو من خلال USDT أو التواصل معنا.</p><a class="gold" href="donate.html">الدعم عبر USDT</a><a href="mailto:support@microupstudios.com">تواصل معنا</a></div></aside>
+<footer>© 2026 MicroUp Studios، غزة، فلسطين.</footer>
+<script>
+const PAGE='dev-tools.html';
+
+const $=id=>document.getElementById(id);
+function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+const R=(x,y,w,h,f,r=8,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`;
+const C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+const P=(d,c,w=5,f='none')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const X=(x,y,t,z,f='#fff')=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="900" fill="${f}" text-anchor="middle" direction="${/[\u0600-\u06FF]/.test(t)?'rtl':'ltr'}">${t}</text>`;
+const M=s=>`<g class="pulse">${s}</g>`, S=s=>`<g class="slide">${s}</g>`, K=s=>`<g class="blink">${s}</g>`;
+const B='#0078f2',L='#6db8ff',W='#f4f1ea',D='#3a3a46',G='#2fbf71',E='#ef476f',Y='#ffd166',V='#7b5cff';
+const two=(a,b,c=B)=>R(116,32,70,56,W,12)+X(151,67,a,a.length>4?14:20,'#222')+R(14,32,70,56,c,12)+X(49,67,b,b.length>4?14:20)+S(P('M108 60H92m7 -7l-7 7l7 7',L,4));
+
+let toastTimer;
+const note=t=>{$('info').textContent=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('info').textContent='',4000)};
+async function copy(t){try{await navigator.clipboard.writeText(t);note('تم النسخ ✓')}catch(e){note('حدّد النص وانسخه يدوياً')}}
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:d}):'—';
+const fine=n=>!Number.isFinite(n)?'—':n!==0&&(Math.abs(n)<1e-6||Math.abs(n)>=1e15)?n.toExponential(4):fmt(n,6);
+const num=v=>{const s=String(v).replace(/[٠-٩]/g,d=>d.charCodeAt(0)&15).replace(/٫/g,'.').replace(/[,،٬\s]/g,'');return s===''?NaN:Number(s)};
+const field=(label,input)=>el('label',{},label,input);
+const chips=(list,pick)=>{const box=el('div',{className:'chips'});list.forEach(([v,n],i)=>{const b=el('button',{className:'chip'+(i?'':' on')},n);b.onclick=()=>{[...box.children].forEach(c=>c.classList.toggle('on',c===b));pick(v)};box.append(b)});return box};
+const btns=(...list)=>el('div',{className:'chips'},...list.map(([n,fn,g])=>el('button',{className:'btn'+(g?' ghost':''),onclick:fn},n)));
+
+// نموذج: حقول ← نتائج فورية. الحقل: [المعرف, الاسم, القيمة, النوع أو قائمة الخيارات]
+function form(w,fields,calc){
+  const inputs={},row=el('div',{className:'row'}),res=el('div',{className:'res'});
+  for(const[id,label,value,type='number']of fields){
+    let e;
+    if(Array.isArray(type)){e=el('select');type.forEach(([v,n])=>e.add(new Option(n,v)));e.value=value}
+    else if(type==='area')e=el('textarea',{value});
+    else e=el('input',{type:type==='number'?'text':type,value,inputMode:type==='number'?'decimal':'text'});
+    inputs[id]=e;e.oninput=run;const f=field(label,e);if(type==='area')w.append(f);else row.append(f);
+  }
+  function run(){
+    const v={};for(const k in inputs)v[k]=inputs[k].value;
+    let out;try{out=calc(v)}catch(e){out=null}
+    res.textContent='';
+    if(!out||typeof out==='string'){res.append(el('p',{},out||'تأكد من القيم المدخلة'));return}
+    for(const[k,val]of out)res.append(el('button',{title:'اضغط للنسخ',onclick:()=>copy(val)},el('strong',{},val),k));
+  }
+  w.append(row,res);run();return{inputs,run};
+}
+const need=(...n)=>n.every(x=>Number.isFinite(x)&&x>=0);
+
+const rgb=h=>{let s=h.trim().replace('#','');if(s.length===3)s=[...s].map(c=>c+c).join('');return/^[0-9a-f]{6}$/i.test(s)?[0,2,4].map(i=>parseInt(s.slice(i,i+2),16)):null};
+function hsl([r,g,b]){r/=255;g/=255;b/=255;const x=Math.max(r,g,b),n=Math.min(r,g,b),d=x-n,l=(x+n)/2;let h=0;if(d)h=x===r?((g-b)/d+6)%6:x===g?(b-r)/d+2:(r-g)/d+4;return[Math.round(h*60),Math.round(d?d/(1-Math.abs(2*l-1))*100:0),Math.round(l*100)]}
+const lum=c=>{const[r,g,b]=c.map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
+// أداة CSS: معاينة حية + كود
+function css(id,name,desc,art,fields,make){return{id,name,desc,art,build:w=>{const demo=el('div',{className:'demo'}),box=el('div'),code=el('pre');w.append(demo);
+  form(w,fields,v=>{const c=make(v,demo,box);code.textContent=c;return[['الكود جاهز','اضغط للنسخ']]});
+  const out=w.querySelector('.res');out.remove();w.append(code,btns(['نسخ الكود',()=>copy(code.textContent)]))}}}
+const tools=[
+{id:'color',name:'محول الألوان',desc:'HEX و RGB و HSL.',art:[E,Y,G,B,V].map((c,i)=>C(44+i*28,60,24,c,'opacity=".92"')).join('')+X(100,108,'#0078F2',14),build:w=>{const pick=el('input',{type:'color',value:'#0078f2'});w.append(field('اختر لوناً',pick));const f=form(w,[['h','أو اكتب كود HEX','#0078f2','text']],v=>{const c=rgb(v.h);if(!c)return'كود اللون غير صحيح';const[h,s,l]=hsl(c);const hex='#'+c.map(x=>x.toString(16).padStart(2,'0')).join('');pick.value=hex;return[['HEX',hex.toUpperCase()],['RGB',`rgb(${c.join(', ')})`],['HSL',`hsl(${h}, ${s}%, ${l}%)`]]});pick.oninput=()=>{f.inputs.h.value=pick.value;f.run()}}},
+{id:'contrast',name:'فحص التباين',desc:'هل نصك مقروء على الخلفية؟',art:R(20,26,76,68,W,10)+X(58,72,'Aa',32,'#111')+R(104,26,76,68,'#666',10)+K(X(142,72,'Aa',32,'#888')),build:w=>{const demo=el('div',{className:'demo'},'هذا مثال على النص');w.append(demo);form(w,[['a','لون النص','#ffffff','color'],['b','لون الخلفية','#0078f2','color']],v=>{demo.style.color=v.a;demo.style.background=v.b;const x=lum(rgb(v.a)),y=lum(rgb(v.b)),r=(Math.max(x,y)+.05)/(Math.min(x,y)+.05),ok=m=>r>=m?'مقبول ✓':'ضعيف ✗';return[['نسبة التباين',(Math.floor(r*100)/100)+' : 1'],['نص عادي (AA)',ok(4.5)],['نص كبير (AA)',ok(3)],['نص عادي (AAA)',ok(7)]]})}},
+css('shadow','صانع الظلال','اضبط box-shadow وانسخ الكود.',R(66,40,80,54,'#000',12,'opacity=".6"')+M(R(52,28,80,54,W,12)),[['x','أفقي','0','range'],['y','عمودي','12','range'],['b','التمويه','30','range'],['c','اللون','#000000','color']],(v,demo,box)=>{const c=`box-shadow: ${v.x-0}px ${v.y-0}px ${v.b}px ${v.c}99;`;box.style.cssText='width:140px;height:100px;border-radius:14px;background:#f4f1ea;'+c;demo.style.background='#8a93a8';demo.replaceChildren(box);return c}),
+css('cssgrad','تدرج CSS','لونين وزاوية، والكود جاهز.',`<defs><linearGradient id="gg"><stop offset="0" stop-color="${E}"/><stop offset="1" stop-color="${V}"/></linearGradient></defs>`+R(30,22,140,76,'url(#gg)',14)+X(100,66,'{ css }',18),[['a','اللون الأول','#ef476f','color'],['b','اللون الثاني','#7b5cff','color'],['g','الزاوية','90','range']],(v,demo)=>{const c=`background: linear-gradient(${Math.round(v.g*3.6)}deg, ${v.a}, ${v.b});`;demo.style.cssText=c;return c}),
+css('radius','تدوير الحواف','تحكم بكل زاوية لحالها.',P('M50 98V54q0 -34 34 -34h66',B,8)+K(C(62,32,6,Y))+P('M50 98h100V20',D,4),[['a','أعلى يسار','40','range'],['b','أعلى يمين','10','range'],['c','أسفل يمين','40','range'],['d','أسفل يسار','10','range']],(v,demo,box)=>{const c=`border-radius: ${v.a}px ${v.b}px ${v.c}px ${v.d}px;`;box.style.cssText='width:200px;height:150px;background:#0078f2;'+c;demo.replaceChildren(box);return c}),
+{id:'uuid',name:'مولد UUID',desc:'معرّفات عشوائية فريدة (v4).',art:R(20,40,160,40,D,8)+X(100,66,'a3f9-4c1e-…',17,L)+K(C(160,28,8,G)),build:w=>{const out=el('pre'),make=()=>{out.textContent=Array.from({length:8},()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;return[...b].map((x,i)=>([4,6,8,10].includes(i)?'-':'')+x.toString(16).padStart(2,'0')).join('')}).join('\n')};w.append(out,btns(['توليد جديد',make],['نسخ الكل',()=>copy(out.textContent),1]));make()}},
+{id:'hash',name:'بصمة SHA',desc:'SHA-1 و SHA-256 و SHA-512 للنص.',art:X(52,70,'abc',26,W)+S(P('M82 62h24m-8 -8l8 8l-8 8',L,4))+M(X(152,72,'#',52,G)),build:w=>{const src=el('textarea',{value:'MicroUp'}),out=el('div',{className:'res'});let id=0;const run=async()=>{const n=++id;if(!crypto.subtle){out.textContent='تعمل هذه الأداة على رابط https فقط';return}const list=[];for(const a of['SHA-1','SHA-256','SHA-512']){const h=await crypto.subtle.digest(a,new TextEncoder().encode(src.value));list.push([a,[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')])}if(n!==id)return;out.textContent='';list.forEach(([a,h])=>out.append(el('button',{onclick:()=>copy(h)},el('strong',{style:'font-size:.8rem',dir:'ltr'},h),a)))};src.oninput=run;w.append(field('النص',src),out);run()}},
+{id:'url',name:'ترميز الروابط',desc:'حوّل العربي بالرابط وارجعه.',art:R(22,26,156,28,W,14)+X(100,45,'مرحبا',14,'#222')+S(P('M100 60v12m-6 -6l6 6l6 -6',L,4))+R(22,78,156,28,B,14)+X(100,97,'?q=%D9%85…',13),build:w=>form(w,[['m','العملية','e',[['e','ترميز'],['d','فك الترميز']]],['t','النص أو الرابط','https://microupstudios.com/?q=مرحبا','area']],v=>{try{return[['النتيجة (اضغط للنسخ)',v.m==='e'?encodeURI(v.t):decodeURIComponent(v.t)]]}catch(e){return'الترميز غير صحيح'}})},
+{id:'stamp',name:'محول Timestamp',desc:'من رقم يونكس إلى تاريخ مقروء.',art:two('17…','31/12',G),build:w=>form(w,[['t','Timestamp (ثواني أو ميلي ثانية)',String(Math.floor(Date.now()/1000)),'text']],v=>{const s=v.t.trim();if(!/^\d{1,13}$/.test(s))return'أدخل أرقاماً فقط';const d=new Date(s.length>11?+s:s*1000);return[['بتوقيتك',d.toLocaleString('ar-EG')],['ISO (UTC)',d.toISOString()],['بالثواني',String(Math.floor(d/1000))]]})},
+{id:'regex',name:'مختبر Regex',desc:'جرّب التعبير وشوف المطابقات.',art:X(100,44,'/\\d+/g',24,Y)+R(30,62,140,34,D,8)+K(R(74,68,34,22,B,4))+X(100,85,'ab 123 cd',15),build:w=>form(w,[['p','التعبير','\\d+','text'],['f','الخيارات','g','text'],['t','النص','طلب 25 قطعة بسعر 300','area']],v=>{let re;try{re=new RegExp(v.p,v.f.includes('g')?v.f:v.f+'g')}catch(e){return'تعبير غير صحيح'}if(!v.p)return'اكتب التعبير';const m=[...v.t.matchAll(re)].slice(0,100);return m.length?m.map((x,i)=>['مطابقة '+(i+1),x[0]||'(فارغة)']):'لا توجد مطابقات'})}
+];
+
+let current=null,cleanup=[];
+const every=(fn,ms)=>{const i=setInterval(fn,ms);cleanup.push(()=>clearInterval(i))};
+const picture=t=>`<svg viewBox="0 0 200 120" aria-hidden="true">${t.art}</svg>`;
+function open(t,scroll){
+  if(current===t)return;cleanup.forEach(f=>f());cleanup=[];current=t;
+  tools.forEach(x=>x.el.classList.toggle('on',x===t));
+  $('pic').innerHTML=picture(t);$('title').textContent=t.name;$('desc').textContent=t.desc;$('info').textContent='';
+  $('work').textContent='';t.build($('work'));
+  try{history.replaceState(null,'','#'+t.id)}catch(e){}
+  if(scroll&&innerWidth<=860)$('panel').scrollIntoView({behavior:'smooth'});
+}
+for(const t of tools){t.el=el('button',{className:'item',innerHTML:picture(t),onclick:()=>open(t,true)});t.el.append(el('b',{},t.name));$('side').append(t.el)}
+$('share').onclick=async()=>{
+  const base=location.protocol.startsWith('http')?location.origin+location.pathname:'https://microupstudios.com/'+PAGE,url=base+'#'+current.id;
+  try{if(navigator.share)await navigator.share({title:current.name+' | MicroUp Studios',url});else await copy(url)}catch(e){if(e.name!=='AbortError')note(url)}
+};
+const fromHash=()=>open(tools.find(t=>t.id===location.hash.slice(1))||current||tools[0]);
+addEventListener('hashchange',fromHash);fromHash();
+
+</script>
+</body>
+</html>

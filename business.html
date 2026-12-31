@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أدوات المشاريع | MicroUp Studios</title>
+<meta name="description" content="أدوات المشاريع من MicroUp Studios: أدوات مجانية وسريعة بالعربي.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Inter:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121212;--card:#24242c;--bar:#18181c;--blue:#0078f2;--muted:#b9b9c4;--border:#32323c}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo','Inter',sans-serif}
+body{background:radial-gradient(ellipse at 50% -10%,#10284a,transparent 55%),var(--bg);color:#fff;line-height:1.6;min-height:100vh}
+[hidden]{display:none!important}
+header{background:var(--bar);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 3%}
+.brand{font-family:'Inter',sans-serif;font-weight:900;font-size:1.5rem;direction:ltr;color:#fff;text-decoration:none}
+.brand span,h1 span{color:var(--blue)}
+header nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.9rem;margin-inline-start:18px}
+h1{font-size:1.3rem;font-weight:900}
+.studio{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;max-width:1320px;margin:18px auto;padding:0 2%}
+#side{display:flex;flex-direction:column;gap:8px;align-self:start}
+.item{display:flex;align-items:center;gap:12px;background:var(--bar);border:1px solid var(--border);border-radius:14px;padding:6px;color:#fff;cursor:pointer;text-align:start;transition:.2s}
+.item:hover{border-color:var(--blue);transform:translateX(-4px)}
+.item.on{background:linear-gradient(90deg,#10325c,#1b4a85);border-color:var(--blue)}
+.item svg{width:84px;flex:none;aspect-ratio:200/120;background:#20212b;border-radius:10px}
+.item b{font-size:.95rem}
+#panel{background:var(--bar);border:1px solid var(--border);border-radius:20px;padding:22px;align-self:start;min-width:0}
+.top{display:flex;gap:18px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.top svg{width:170px;aspect-ratio:200/120;background:radial-gradient(circle,#2b3350,#18181f);border-radius:14px}
+.top div{flex:1;min-width:200px}
+.top h2{font-size:1.5rem;font-weight:900}
+.top p{color:var(--muted)}
+input,select,textarea{width:100%;background:var(--card);color:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:1rem}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--blue)}
+textarea{min-height:120px;resize:vertical;unicode-bidi:plaintext}
+input[type=range]{padding:0;accent-color:var(--blue)}
+input[type=color]{height:44px;padding:4px}
+label{display:block;font-size:.85rem;color:var(--muted)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{background:var(--card);color:#fff;border:1px solid var(--border);border-radius:30px;padding:6px 16px;cursor:pointer;font-weight:700;font-size:.85rem}
+.chip.on{background:var(--blue);border-color:var(--blue)}
+.btn{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:8px;padding:9px 20px;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.5}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px;margin-top:12px}
+.card{background:var(--card);color:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 8px;font-size:1.15rem;cursor:pointer;overflow-wrap:anywhere;unicode-bidi:plaintext;animation:up .3s both}
+.card:hover{border-color:var(--blue);background:#1b3150}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--card);border-radius:12px;padding:12px;text-align:center}
+.stat strong{display:block;font-size:1.8rem;color:#6db8ff}
+meter,progress{width:100%;height:10px;accent-color:var(--blue)}
+.diff{margin-top:12px;background:var(--card);border-radius:12px;padding:10px;white-space:pre-wrap;unicode-bidi:plaintext}
+.diff div{padding:2px 8px;border-radius:4px;min-height:1.6em;unicode-bidi:plaintext}
+.add{background:rgba(47,191,113,.22)}.del{background:rgba(229,72,77,.22);text-decoration:line-through}
+canvas{display:block;width:100%;max-width:420px;margin:12px auto;border-radius:16px}
+#info{color:#6db8ff;min-height:1.6em;margin:8px 0;font-size:.9rem}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:.8rem}
+.pulse,.slide,.blink{transform-box:fill-box;transform-origin:center}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+.slide{animation:slide 1.2s ease-in-out infinite}
+.blink{animation:blink 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+@keyframes slide{50%{transform:translateX(-6px)}}
+@keyframes blink{50%{opacity:.2}}
+@keyframes up{from{opacity:0;translate:0 8px}}
+@media(max-width:860px){
+ .studio{grid-template-columns:minmax(0,1fr)}
+ #side{flex-direction:row;overflow-x:auto;padding-bottom:6px}
+ .item{flex:none;width:112px;flex-direction:column;gap:4px;text-align:center}
+ .item:hover{transform:none}
+ .item svg{width:98px}.item b{font-size:.8rem}
+ #panel{padding:14px}.top svg{width:120px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+header nav{display:flex;flex-wrap:wrap;gap:4px 16px}header nav a{margin:0}header nav a.on{color:#6db8ff}
+
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
+.res button{background:var(--card);color:#fff;border:1px solid var(--border);border-radius:12px;padding:12px;cursor:pointer;min-width:0}
+.res button:hover{border-color:var(--blue)}
+.res strong{display:block;font-size:1.35rem;color:#6db8ff;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.big{font-size:clamp(2.6rem,9vw,5rem);font-weight:900;text-align:center;direction:ltr;margin:10px 0;font-variant-numeric:tabular-nums}
+.demo{height:190px;margin:14px auto;max-width:340px;display:flex;align-items:center;justify-content:center;border-radius:16px}
+pre{direction:ltr;text-align:left;background:var(--card);border-radius:10px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px}
+.todo{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:10px;padding:8px 12px;margin-top:8px}
+.todo input{width:20px;height:20px;flex:none}.todo span{flex:1;overflow-wrap:anywhere}.todo.done span{text-decoration:line-through;opacity:.5}
+header nav{display:flex;flex-wrap:wrap;gap:4px 16px}header nav a{margin:0}header nav a.on{color:#6db8ff}
+.status{text-align:center;font-weight:700;color:#6db8ff;min-height:1.6em;margin:8px 0}
+.board{display:grid;gap:8px;max-width:380px;margin:10px auto}
+.cell{aspect-ratio:1;background:var(--card);color:#fff;border:1px solid var(--border);border-radius:12px;font-size:2.2rem;font-weight:900;cursor:pointer}
+.pad{display:grid;grid-template-columns:repeat(3,70px);gap:6px;justify-content:center}
+.react{display:block;width:100%;min-height:220px;margin-top:12px;background:var(--card);color:#fff;border:1px solid var(--border);border-radius:16px;font-size:1.6rem;font-weight:900;cursor:pointer;padding:16px;touch-action:manipulation}
+.support{display:flex;align-items:center;gap:22px;max-width:760px;width:92%;margin:34px auto 10px;padding:22px 26px;border-radius:24px;background:linear-gradient(135deg,#22201c,#17171c 60%);border:1px solid rgba(226,184,87,.35);box-shadow:0 20px 50px rgba(0,0,0,.4)}.support .art{width:104px;height:104px;flex:none}.support strong{display:block;color:#f1d490;font-size:1.15rem;font-weight:900}.support p{color:#cfcfd8;font-size:.92rem;margin:2px 0 14px}.support a{display:inline-block;text-decoration:none;border-radius:40px;padding:8px 22px;font-weight:900;font-size:.9rem;margin-inline-end:8px;border:1px solid #e2b857;color:#f1d490;transition:.2s}.support a.gold{background:linear-gradient(135deg,#fff0c2,#d9ab45);color:#241a00}.support a:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(226,184,87,.25)}.heart{transform-origin:60px 48px;animation:beat 2.8s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.08)}}@media(prefers-reduced-motion:reduce){.heart{animation:none}}@media(max-width:560px){.support{flex-direction:column;text-align:center}.support a{margin:4px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">MICRO<span>UP</span></a><h1>أدوات <span>المشاريع</span></h1><nav><a href="/">الرئيسية</a><a href="tools.html">الصور</a><a href="text-tools.html">النصوص</a><a href="calculators.html">الحاسبات</a><a href="converters.html">المحولات</a><a href="dev-tools.html">المطورين</a><a href="time-tools.html">الوقت</a><a href="games.html">الألعاب</a><a href="study.html">الطلاب</a><a href="business.html" class="on">المشاريع</a><a href="donate.html">ادعم الاستوديو</a></nav></header>
+<div class="studio">
+  <nav id="side" aria-label="الأدوات"></nav>
+  <main id="panel">
+    <div class="top"><span id="pic"></span><div><h2 id="title"></h2><p id="desc"></p></div><button class="btn ghost" id="share">مشاركة الأداة</button></div>
+    <div id="work"></div>
+    <div id="info" role="status"></div>
+  </main>
+</div>
+<aside class="support"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c2"/><stop offset=".5" stop-color="#e2b857"/><stop offset="1" stop-color="#a87a24"/></linearGradient></defs><circle cx="60" cy="60" r="57" fill="#17171c" stroke="#e2b857" stroke-opacity=".35"/><path class="heart" d="M60 66C40 53 34 43 38 33c4-9 16-10 22-1 6-9 18-8 22 1 4 10-2 20-22 33z" fill="url(#gold)"/><g fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 82h12c8 0 13 6 22 6h12a5 5 0 0 0 0-10H56"/><path d="M22 97h14c12 4 22 6 32 3l28-15c5-4 0-11-6-9L72 83"/></g></svg><div><strong>ادعم الاستوديو</strong><p>إذا أعجبتك الأدوات وتريد دعمنا، بإمكانك دعم الاستوديو من خلال USDT أو التواصل معنا.</p><a class="gold" href="donate.html">الدعم عبر USDT</a><a href="mailto:support@microupstudios.com">تواصل معنا</a></div></aside>
+<footer>© 2026 MicroUp Studios، غزة، فلسطين.</footer>
+<script>
+const PAGE='business.html';
+
+const $=id=>document.getElementById(id);
+function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+const R=(x,y,w,h,f,r=8,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`;
+const C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+const P=(d,c,w=5,f='none')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const X=(x,y,t,z,f='#fff')=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="900" fill="${f}" text-anchor="middle" direction="${/[\u0600-\u06FF]/.test(t)?'rtl':'ltr'}">${t}</text>`;
+const M=s=>`<g class="pulse">${s}</g>`, S=s=>`<g class="slide">${s}</g>`, K=s=>`<g class="blink">${s}</g>`;
+const B='#0078f2',L='#6db8ff',W='#f4f1ea',D='#3a3a46',G='#2fbf71',E='#ef476f',Y='#ffd166',V='#7b5cff';
+const two=(a,b,c=B)=>R(116,32,70,56,W,12)+X(151,67,a,a.length>4?14:20,'#222')+R(14,32,70,56,c,12)+X(49,67,b,b.length>4?14:20)+S(P('M108 60H92m7 -7l-7 7l7 7',L,4));
+
+let toastTimer;
+const note=t=>{$('info').textContent=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('info').textContent='',4000)};
+async function copy(t){try{await navigator.clipboard.writeText(t);note('تم النسخ ✓')}catch(e){note('حدّد النص وانسخه يدوياً')}}
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:d}):'—';
+const fine=n=>!Number.isFinite(n)?'—':n!==0&&(Math.abs(n)<1e-6||Math.abs(n)>=1e15)?n.toExponential(4):fmt(n,6);
+const num=v=>{const s=String(v).replace(/[٠-٩]/g,d=>d.charCodeAt(0)&15).replace(/٫/g,'.').replace(/[,،٬\s]/g,'');return s===''?NaN:Number(s)};
+const field=(label,input)=>el('label',{},label,input);
+const chips=(list,pick)=>{const box=el('div',{className:'chips'});list.forEach(([v,n],i)=>{const b=el('button',{className:'chip'+(i?'':' on')},n);b.onclick=()=>{[...box.children].forEach(c=>c.classList.toggle('on',c===b));pick(v)};box.append(b)});return box};
+const btns=(...list)=>el('div',{className:'chips'},...list.map(([n,fn,g])=>el('button',{className:'btn'+(g?' ghost':''),onclick:fn},n)));
+
+// نموذج: حقول ← نتائج فورية. الحقل: [المعرف, الاسم, القيمة, النوع أو قائمة الخيارات]
+function form(w,fields,calc){
+  const inputs={},row=el('div',{className:'row'}),res=el('div',{className:'res'});
+  for(const[id,label,value,type='number']of fields){
+    let e;
+    if(Array.isArray(type)){e=el('select');type.forEach(([v,n])=>e.add(new Option(n,v)));e.value=value}
+    else if(type==='area')e=el('textarea',{value});
+    else e=el('input',{type:type==='number'?'text':type,value,inputMode:type==='number'?'decimal':'text'});
+    inputs[id]=e;e.oninput=run;const f=field(label,e);if(type==='area')w.append(f);else row.append(f);
+  }
+  function run(){
+    const v={};for(const k in inputs)v[k]=inputs[k].value;
+    let out;try{out=calc(v)}catch(e){out=null}
+    res.textContent='';
+    if(!out||typeof out==='string'){res.append(el('p',{},out||'تأكد من القيم المدخلة'));return}
+    for(const[k,val]of out)res.append(el('button',{title:'اضغط للنسخ',onclick:()=>copy(val)},el('strong',{},val),k));
+  }
+  w.append(row,res);run();return{inputs,run};
+}
+const need=(...n)=>n.every(x=>Number.isFinite(x)&&x>=0);
+
+const F=(id,name,desc,art,fields,calc)=>({id,name,desc,art,build:w=>form(w,fields,calc)});
+const save=(text,name,type='text/plain')=>{const a=el('a',{href:URL.createObjectURL(new Blob([text],{type})),download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)};
+const tools=[
+F('wa','رابط واتساب مباشر','زبونك يراسلك بضغطة.',C(100,60,42,G)+P('M80 84l-8 16l20 -8',G,6,G)+M(P('M84 46q0 30 32 30l6 -10l-12 -6l-5 5q-10 -4 -14 -14l5 -5l-6 -10z',W,2,W)),[['n','رقمك مع مقدمة الدولة','970590000000','text'],['m','رسالة جاهزة','مرحباً، بدي أستفسر','area']],v=>{const n=v.n.replace(/[^\d]/g,'').replace(/^00/,'');if(n.length<8||n.length>15||n[0]==='0')return'اكتب الرقم مع مقدمة الدولة بدون صفر بالأول';return[['رابطك (اضغط للنسخ)',`https://wa.me/${n}${v.m?'?text='+encodeURIComponent(v.m):''}`]]}),
+F('price','تسعير المنتج','سعر البيع حسب الربح المطلوب.',P('M60 34h50l34 28l-34 28H60z',B,2,B)+X(90,71,'$',26)+S(P('M160 84V36m-10 10l10 -10l10 10',G)),[['c','تكلفة المنتج','40'],['e','مصاريف إضافية للقطعة','5'],['p','هامش الربح من سعر البيع %','30']],v=>{const c=num(v.c),e=num(v.e),p=num(v.p);if(!need(c,e,p)||p>=100)return'الهامش لازم يكون أقل من 100';const t=c+e,s=t/(1-p/100);return[['سعر البيع المقترح',fmt(s)],['ربح القطعة',fmt(s-t)],['التكلفة الكاملة',fmt(t)]]}),
+F('even','نقطة التعادل','كم قطعة لتغطي مصاريفك.',P('M34 100h136M34 100V18',D,4)+P('M34 66h130',E)+P('M34 100l124 -74',G)+M(C(91,66,8,Y)),[['f','المصاريف الثابتة الشهرية','1000'],['p','سعر بيع القطعة','50'],['c','تكلفة القطعة','30']],v=>{const f=num(v.f),p=num(v.p),c=num(v.c);if(!need(f,p,c))return;if(p<=c)return'سعر البيع لازم يكون أعلى من التكلفة';const q=Math.ceil(f/(p-c));return[['عدد القطع المطلوب',fmt(q)],['المبيعات المطلوبة',fmt(q*p)],['ربح كل قطعة فوق التكلفة',fmt(p-c)]]}),
+F('hours','أجرة ساعات العمل','احسب ساعات الدوام وأجرتها.',C(70,60,38,W)+P('M70 60V36M70 60h18',B)+M(C(140,66,28,Y)+X(140,76,'$',28,'#8a6500')),[['a','بداية الدوام','09:00','time'],['b','نهاية الدوام','17:00','time'],['r','استراحة (دقيقة)','30'],['h','أجرة الساعة','20'],['d','عدد الأيام','22']],v=>{if(!v.a||!v.b)return'حدد وقت البداية والنهاية';const t=s=>+s.slice(0,2)*60+ +s.slice(3),r=num(v.r),h=num(v.h),d=num(v.d),m=(t(v.b)-t(v.a)+1440)%1440-r;if(!need(r,h,d)||m<0)return;return[['ساعات اليوم',fmt(m/60)],['أجرة اليوم',fmt(m/60*h)],['الإجمالي',fmt(m/60*h*d)]]}),
+F('ship','الوزن الحجمي للشحن','شو الوزن اللي رح تحاسبك عليه الشركة.',P('M58 40l42 -20l42 20v44l-42 20l-42 -20z',Y,4,'#8a6a2f')+P('M58 40l42 20l42 -20M100 60v44',Y,4),[['l','الطول (سم)','40'],['w','العرض (سم)','30'],['h','الارتفاع (سم)','20'],['k','الوزن الفعلي (كغم)','3'],['d','المعامل (حسب شركة الشحن)','5000',[['5000','5000'],['6000','6000']]]],v=>{const l=num(v.l),w=num(v.w),h=num(v.h),k=num(v.k);if(!need(l,w,h,k))return;const x=l*w*h/+v.d;return[['الوزن الحجمي',fmt(x)+' كغم'],['الوزن المحاسب عليه',fmt(Math.max(x,k))+' كغم']]}),
+F('utm','روابط تتبع الحملات','اعرف من وين إجا الزبون.',R(22,44,110,30,W,15)+X(77,64,'?utm=',15,'#222')+S(P('M140 59h30m-10 -10l10 10l-10 10',G,6)),[['u','رابط الصفحة','https://microupstudios.com/','text'],['s','المصدر','instagram','text'],['m','النوع','social','text'],['c','اسم الحملة','newyear','text']],v=>{let u;try{u=new URL(v.u)}catch(e){return'اكتب رابطاً كاملاً يبدأ بـ https'}[['utm_source',v.s],['utm_medium',v.m],['utm_campaign',v.c]].forEach(([k,x])=>x.trim()&&u.searchParams.set(k,x.trim()));return[['رابط التتبع (اضغط للنسخ)',u.href]]}),
+{id:'vcard',name:'بطاقة أعمال رقمية',desc:'ملف جهة اتصال يحفظه الزبون.',art:R(30,24,140,72,W,10)+C(140,56,16,B)+[44,60,74].map((y,i)=>R(46,y,i?56:66,6,i?'#bbb':'#222',3)).join(''),build:w=>{const f=[['FN','الاسم','أحمد محمد'],['ORG','اسم المشروع','متجري'],['TEL','الهاتف','+970590000000'],['EMAIL','الإيميل','info@example.com'],['URL','الموقع','https://example.com']].map(([k,l,v])=>[k,el('input',{value:v}),l]),row=el('div',{className:'row'});f.forEach(([,i,l])=>row.append(field(l,i)));
+  const esc=s=>s.replace(/([\\;,])/g,'\\$1');w.append(row,btns(['تحميل البطاقة (vcf)',()=>{if(!f[0][1].value.trim()){note('اكتب الاسم');return}const body=f.filter(([,i])=>i.value.trim()).map(([k,i])=>`${k}:${k==='URL'?i.value.trim():esc(i.value.trim())}`);const n=esc(f[0][1].value.trim());save(['BEGIN:VCARD','VERSION:3.0',`N:${n};;;;`,...body,'END:VCARD'].join('\r\n'),'contact.vcf','text/vcard')}]))}},
+{id:'menu',name:'قائمة أسعار للنشر',desc:'اكتب منتجاتك وحمّلها صورة.',art:R(52,10,96,100,D,10)+X(100,32,'الأسعار',14,Y)+[46,64,82].map(y=>R(96,y,40,6,W,3)+R(64,y,18,6,G,3)).join(''),build:w=>{const t=el('input',{value:'قائمة الأسعار'}),l=el('textarea',{value:'قهوة = 7\nشاي = 5\nعصير طبيعي = 12'}),cv=el('canvas',{width:1080,height:1350}),g=cv.getContext('2d');
+  const draw=()=>{const a=l.value.split('\n').filter(x=>x.trim()).slice(0,12);g.fillStyle='#16161c';g.fillRect(0,0,1080,1350);g.fillStyle='#0078f2';g.fillRect(0,0,1080,16);g.direction='rtl';g.textBaseline='middle';g.textAlign='center';g.fillStyle='#fff';g.font='900 72px Cairo, sans-serif';g.fillText(t.value,540,130,960);
+    a.forEach((line,i)=>{const k=line.lastIndexOf('='),y=270+i*86,name=(k<0?line:line.slice(0,k)).trim(),p=k<0?'':line.slice(k+1).trim();g.font='700 46px Cairo, sans-serif';g.textAlign='right';g.fillStyle='#fff';g.fillText(name,990,y,660);g.textAlign='left';g.fillStyle='#ffd166';g.fillText(p,90,y,220);g.fillStyle='#32323c';g.fillRect(90,y+40,900,2)})};
+  t.oninput=l.oninput=draw;w.append(field('العنوان',t),field('كل سطر: المنتج = السعر (حتى 12)',l),cv,btns(['تحميل الصورة',()=>cv.toBlob(b=>{const a=el('a',{href:URL.createObjectURL(b),download:'menu.png'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)})]));draw();document.fonts.ready.then(draw)}}
+];
+
+let current=null,cleanup=[];
+const every=(fn,ms)=>{const i=setInterval(fn,ms);cleanup.push(()=>clearInterval(i))};
+const picture=t=>`<svg viewBox="0 0 200 120" aria-hidden="true">${t.art}</svg>`;
+function open(t,scroll){
+  if(current===t)return;cleanup.forEach(f=>f());cleanup=[];current=t;
+  tools.forEach(x=>x.el.classList.toggle('on',x===t));
+  $('pic').innerHTML=picture(t);$('title').textContent=t.name;$('desc').textContent=t.desc;$('info').textContent='';
+  $('work').textContent='';t.build($('work'));
+  try{history.replaceState(null,'','#'+t.id)}catch(e){}
+  if(scroll&&innerWidth<=860)$('panel').scrollIntoView({behavior:'smooth'});
+}
+for(const t of tools){t.el=el('button',{className:'item',innerHTML:picture(t),onclick:()=>open(t,true)});t.el.append(el('b',{},t.name));$('side').append(t.el)}
+$('share').onclick=async()=>{
+  const base=location.protocol.startsWith('http')?location.origin+location.pathname:'https://microupstudios.com/'+PAGE,url=base+'#'+current.id;
+  try{if(navigator.share)await navigator.share({title:current.name+' | MicroUp Studios',url});else await copy(url)}catch(e){if(e.name!=='AbortError')note(url)}
+};
+const fromHash=()=>open(tools.find(t=>t.id===location.hash.slice(1))||current||tools[0]);
+addEventListener('hashchange',fromHash);fromHash();
+
+</script>
+</body>
+</html>
